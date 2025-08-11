@@ -1,0 +1,160 @@
+﻿@model Phoenix.ViewModels.WebSite.Address.VerifyAddress
+@{
+    ViewBag.Title = "فروشگاه کیف و کفش برند | والمارت";
+    ViewBag.Description = "بهترین کیف و کفش های برند را یکجا ببینید ";
+    ViewBag.Keyword = "";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section content {
+<link href="~/assets/css/cart.css" rel="stylesheet">
+
+}
+<body>
+    <div class="main">
+        <div id="sidebarmenu"></div>
+        <div id="header"></div>
+        <div id="navbar"></div>
+        <div id="logo"></div>
+        <div class="breadcrumb">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <ul>
+                            <li>
+                                <a href="index.html">خانه</a>
+                            </li>
+                            <li>
+                                <i class="bi bi-slash"></i>
+                            </li>
+                            <li>
+                                <a href="index.html">لیست محصولات</a>
+                            </li>
+                            <li>
+                                <i class="bi bi-slash"></i>
+                            </li>
+                            <li>انتخاب آدرس</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="event-table">
+                <div class="invite-content-table">
+                    <div class="invite-content-table-0 table-responsive">
+                        <table class="table">
+                            <tr>
+                                <th></th>
+                                <th>گیرنده</th>
+                                <th>آدرس</th>
+
+                                <th>شماره تماس</th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="form-check">
+                                        <label class="form-check-label d-none"
+                                        for="flexRadioDefault1"></label>
+                                        <input class="form-check-input"
+                                               type="radio"
+                                               name="selectedAddressId"
+                                               checked />
+                                    </div>
+                                </td>
+                                <td>@Model.FullName</td>
+                                <td class="cart-title align-middle">
+                                    @Model.CountiuedAddress
+                                </td>
+
+                                <td class="align-middle">@Model.Mobile</td>                               
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-xl-6">
+                    <div class="event-table">
+                        <p>
+                            <i class="bi bi-cart3"></i>
+                            سبد خرید شما
+                        </p>
+                        <div class="invite-content-table">
+                            <div class="invite-content-table-0 table-responsive">
+                                <table class="table">
+                                    <tr>
+                                        <th>محصول</th>
+                                        <th>قیمت</th>
+                                    </tr>
+                                    @foreach (var item in Model.ShoppingItems)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <img class="cart-image" src="~/images/products/@item.ImageName" />
+                                                <span class="cart-title">
+                                                    @item.ProductName  مدل @item.ProductModel
+                                                </span>
+                                            </td>
+                                            <td class="cart-title align-middle">
+                                                <div class="price-container">
+                                                    @if (item.PriceWithDiscount > 0 && item.PriceWithDiscount < item.PriceProduct)
+                                                    {
+                                                        <span class="price-old price-separator">@item.PriceProduct.ToString("N0") تومان</span>
+                                                        <span class="price-discounted price-separator">@item.PriceWithDiscount.ToString("N0") تومان</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>@item.PriceProduct.ToString("N0") تومان</span>
+                                                    }
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-xl-6 d-flex justify-content-center justify-content-xl-end mt-5">
+                    <div class="payment">
+                        <div class="cart-payment">
+                            <div class="cart-payment-detail">
+                                <div class="d-flex justify-content-between mb-4">
+                                    <span>جمع سبد خرید</span>
+                                    <span>@Model.TotalAmount.ToString("N0") </span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-4">
+                                    <span>تخفیف</span>
+                                    <span> @Model.TotalDiscount.ToString("N0") </span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-4">
+                                    <span>هزینه ارسال</span>
+                                    <span>@Model.ShippingAmount.ToString("N0")</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mb-4 cart-payment-total">
+                                <span>
+                                    <h4>جمع کل</h4>
+                                </span>
+                                <h4>@Model.TotalAmountWithOff.ToString("N0")</h4>
+                            </div>
+                            <div class="">
+                                <a asp-controller="ShopPayment" asp-action="PayRequest" class="btn btn-payment">پرداخت نهایی</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>
+</body>
+
+@section scripts {
+
+   
+
+}

@@ -1,0 +1,451 @@
+.my-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.panel-detail-0-0 {
+    position: relative;
+}
+
+.panel-detail-0-0>.btn {
+    position: absolute;
+    left: -12px;
+    top: -9px;
+    font-size: 30px;
+    color: var(--third-color);
+
+}
+
+.panel-detail-0-1 {
+    padding: 20px 30px;
+    background-color: var(--white-color);
+    border-radius: 10px;
+}
+
+.panel-detail-0-1-0-top {
+    border-left: 1px solid var(--light-color);
+}
+
+
+
+.panel-detail-0-0>.btn-check:checked+.btn,
+.panel-detail-0-0>.btn.active,
+.panel-detail-0-0>.btn.show,
+.panel-detail-0-0>.btn:first-child:active,
+.panel-detail-0-0> :not(.btn-check)+.btn:active {
+
+    border-color: transparent;
+}
+/************************************************PROFILE**************************************************/
+.form-label-profile {
+    color: var(--text-user-color);
+    padding-right: 5px;
+    font-size: 15px;
+}
+
+.form-control-profile {
+    font-size: 14px;
+}
+
+.form-select-profile {
+    font-size: 14px;
+    border: 1px solid #F3F3F3;
+}
+
+.card-header {
+    background-color: var(--main-color);
+    color: white;
+    text-align: center;
+}
+
+.current-password {
+    display: flex;
+    align-items: center;
+    border: 1px solid #E4E4E4;
+    border-radius: 5px;
+    padding: 5px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.current-password input.form-control {
+    width: 70%;
+    border: 0;
+
+}
+
+.current-password span {
+    color: var(--text-user-color);
+    font-size: 15px;
+
+}
+
+.current-password span:first-child {
+    text-align: center;
+    width: 20%;
+}
+
+.current-password i:last-child {
+    text-align: center;
+    width: 10%;
+    color: var(--text-user-color);
+    font-size: 15px;
+}
+
+.current-password input.form-control:focus {
+    box-shadow: none;
+}
+
+
+.setting-holder-0-0-0 {
+    margin-bottom: 40px;
+}
+
+.setting-holder-0-0-0-0 img {
+    border-radius: 100%;
+    border: 2px solid var(--main-color);
+    width: 104px;
+    height: 104px;
+    display: block;
+    margin: auto;
+}
+
+.setting-holder-0-0-0-1 {
+    margin-top: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.upload-id-2-0-0 {
+    background-color: var(--white-color);
+    border: 1px solid var(--main-color);
+    border-radius: 5px;
+    width: 124px;
+    height: 35px;
+    margin-left: 10px;
+    color: var(--main-color);
+
+}
+
+.upload-id-2-0-0 .btn {
+    font-size: 10px;
+    display: block;
+}
+
+.upload-id-2-0-0 .btn>label {
+    width: 100%;
+    height: 100%;
+    display: block;
+    color: var(--main-color);
+    font-size: 15px;
+}
+
+.upload-id-2-0-0 .btn input {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.modal-title {
+    
+    color: var(--second-color);
+}
+
+
+.new-topic {
+    background-color: var(--main-color);
+    border-radius: 10px;
+    padding: 7px;
+    font-size: 14px;
+    color: var(--white-color);
+    width: 120px;
+    height: 35px;
+    text-align: center;
+    transition: all ease 0.5s;
+    border: 1px solid white;
+}
+
+.new-topic:hover {
+    background-color: var(--white-color);
+    border: 1px solid var(--main-color);
+    color: var(--main-color);
+}
+/*****************************************************TICKES**************************************************/
+.table-ticket thead tr:first-child {
+    border-bottom: 1px solid #F1F1F1;
+}
+
+.table-ticket td {
+    padding: 10px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.table-ticket th {
+    color: var(--main-color);
+    font-size: 15px;
+}
+
+.table-ticket td {
+    color: var(--text-user-color);
+}
+
+
+.btn-add-file {
+    border: 1px solid #F3F3F3;
+    border-radius: 5px;
+    color: var(--main-color);
+}
+
+.btn-add-file:hover {
+    border: 1px solid #F3F3F3;
+    border-radius: 5px;
+    color: var(--white-color);
+    background-color: var(--main-color);
+}
+
+.panel-detail-3-1 input.form-control:focus {
+    box-shadow: none;
+}
+
+.main-back-color1 {
+    background-color: var(--main-color) !important;
+    color: var(--white-color);
+}
+
+.main-back-color1:hover {
+
+    color: var(--white-color);
+}
+
+.ticket-details-0-0 {
+    background-color: var(--third-color);
+    padding: 15px 35px;
+    border-radius: 10px;
+    text-align: justify;
+    position: relative;
+}
+
+.ticket-details-0-0-0 {
+    position: absolute;
+    right: -25px;
+    top: 15px;
+}
+
+.ticket-details-0-0-0-double {
+
+    border-radius: 100%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+}
+
+.ticket-details-0-0-0-double>img {
+    display: block;
+    margin: auto;
+    width: 34px !important;
+    height: 34px !important;
+    border: 1px solid var(--light-color);
+    border-radius: 50%;
+}
+
+.ticket-details-0-0-0>img {
+    width: 34px;
+    height: 34px;
+}
+
+.main-color {
+    color: var(--main-color);
+}
+
+#chat-comunity-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+
+}
+
+#chat-comunity-title h5 {
+    margin-bottom: 0 !important;
+}
+.chat-comunity-1 label {
+    background-color: var(--light-color);
+    color: var(--text-color);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.chat-comunity-1 input.form-control {
+    background-color: var(--light-color);
+    border: 0;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.chat-comunity-1 select.form-select {
+    background-color: var(--light-color);
+    border: 0;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.chat-comunity-1 textarea.form-control {
+    background-color: var(--light-color);
+    border: 0;
+    border-radius: 10px;
+    font-size: 14px;
+}
+/***********************************************************************************************************/
+
+.filter-holder {
+    background-color: white;
+    width: 95%;
+    margin: auto;
+    padding: 12px 10px;
+
+    border-radius: 10px;
+    box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.102);
+}
+
+.filter-header {
+   
+    padding-bottom: 5px;
+}
+
+.filter-title h6 {
+    font-weight: bold;
+}
+
+.no-filter {
+    background-color: #F3F3F3;
+    font-size: 13px;
+
+}
+
+.filter-footer>button {
+    border-radius: 10px;
+}
+
+.no-filter>img {
+    width: 20px;
+    height: 20px;
+}
+
+.form-control-border {
+    border-color: #4F5D75;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.form-control-border1 {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.filter-value {
+    font-size: 13px;
+    /* border-bottom: 1px solid var(--main-color); */
+}
+
+.filter-value label {
+    font-weight: bold;
+}
+
+.filter-value button {
+    font-size: 12px;
+}
+
+.filter-footer button {
+    font-size: 13px;
+    margin-left: 3px;
+}
+
+.form-select {
+    font-size: 14px !important;
+}
+
+.filter-value select option {
+    font-size: 14px;
+}
+.btn-download {
+    width: 100px;
+    height: 29px;
+    font-size: 12px;
+}
+.checking{
+    color: #007BFF;
+}
+.delivered{
+color: #28A745;
+}
+.canceled{
+color: #DC3545;
+}
+.sending{
+color: #FFC107;
+}
+.paid{
+color: #218838;
+}
+.not-paid{
+color: #FD7E14;
+}
+
+/****************************************order detail************************************************/
+.order-detail-holder{
+    background-color: var(--bg-light-color);
+}
+.order-detail{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid var(--light-color);
+}
+.order-detail-0{
+    padding: 15px 20px;
+}
+.order-detail-title{
+    font-weight: 600;
+font-size: 14px;
+}
+.order-detail-details {
+    font-size: 14px;
+
+}
+.order-detail-title img{
+    width: 150px;
+    height: 150px;
+}
+ /************************************************/
+ /************************************************/
+ .modal .btn {
+     border-radius: 0;
+     font-size: 14px;
+ }
+
+ .modal .btn.btn-save {
+     background-color: var(--first-color);
+     color: white;
+ }
+
+ .modal .btn.btn-close-custom {
+     border-radius: 0;
+     background-color: var(--bg-light-color);
+ }
+
+ .modal input,
+ .modal select,
+ .modal label {
+     font-size: 13px;
+ }
+@media screen and (max-width:992px) {
+ .about-us-0-0 button {
+     display: block;
+     margin: auto;
+     text-align: center;
+ }
+}

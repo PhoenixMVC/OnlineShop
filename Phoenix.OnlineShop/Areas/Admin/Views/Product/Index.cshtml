@@ -1,0 +1,184 @@
+﻿@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+
+@model IPagedList<Phoenix.ViewModels.AdminPanel.Product.GetAllProduct>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">لیست محصولات</h5>
+        <div class="d-flex justify-content-between align-items-center row py-3 gap-3 gap-md-0">
+            <div class="col-md-4 product_status"></div>
+            <div class="col-md-4 product_category"></div>
+            <div class="col-md-4 product_stock"></div>
+        </div>
+    </div>
+    <div class="card-datatable table-responsive">
+        <div class="dataTables_wrapper dt-bootstrap5 no-footer">
+            <div class="card-header d-flex border-top rounded-0 flex-wrap py-2">
+                <div class="me-5 ms-n2 pe-5">
+                    <div class="dataTables_filter">
+                        <label>
+                            <input id="searchString" onkeydown="searchString(this)" type="text"
+                                   class="form-control" placeholder="جستجو ...." value="@ViewData["searchString"]">
+                        </label>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-start justify-content-md-end align-items-baseline">
+                    <div class="dt-action-buttons d-flex flex-column
+align-items-start align-items-md-center justify-content-sm-center mb-3
+mb-md-0 pt-0 gap-4 gap-sm-0 flex-sm-row">
+                        <div class="dataTables_length mt-2 mt-sm-0 mt-md-3 me-2">
+                            <label>
+                                <select id="pageSize" class="form-select">
+                                    <option value="@ViewData["pageSize"]" selected="selected">
+                                        @ViewData["pageSize"]
+                                    </option>
+                                    <option value="10">10</option>
+                                    <option value="20">20</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="dt-buttons d-flex flex-wrap">
+                            <a asp-controller="Product" asp-action="Create" tabindex="0" class="dt-button add-new btn btn-primary ms-2 ms-sm-0 waves-effect waves-light">
+                                <span>
+                                    <i class="ti ti-plus me-0 me-sm-1 ti-xs"></i>
+                                    <span class="d-none d-sm-inline-block">افزودن محصول جدید</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="datatables-products table dataTable no-footer dtr-column"  aria-describedby="DataTables_Table_0_info">
+                <thead class="border-top">
+                    <tr>
+                        <th class="control sorting_disabled dtr-hidden" style="width: 17.5625px; display: none;">
+                        </th>
+                        <th class="sorting_disabled dt-checkboxes-cell dt-checkboxes-select-all fw-bold" style="width: 15.9625px;">
+                            ردیف
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 84.625px;">
+                            نام 
+                            <a asp-action="Index"
+                               asp-route-sort="Name" asp-route-searchString="@ViewData["searchString"]">
+                                <i class="ti ti-arrow-up text-info"></i>
+                            </a>
+                            <a asp-action="Index"
+                               asp-route-sort="Name_Desc" asp-route-searchString="@ViewData["searchString"]">
+                                <i class="ti ti-arrow-down text-warning"></i>
+                            </a>
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 190.512px;">
+                            دسته بندی
+                              <a asp-action="Index"
+                               asp-route-sort="CategoryName" asp-route-searchString="@ViewData["searchString"]">
+                            <i class="ti ti-arrow-up text-info"></i>
+                            </a>
+                             <a asp-action="Index"
+                               asp-route-sort="CategoryName_Desc" asp-route-searchString="@ViewData["searchString"]">
+                            <i class="ti ti-arrow-down text-warning"></i>
+                            </a>
+                        </th>
+                        <th class="sorting_disabled dt-checkboxes-cell dt-checkboxes-select-all fw-bold" style="width: 15.9625px;">
+                            کد محصول
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 100.512px;">مشخصات</th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 100.512px;">عکس ها</th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 100.512px;">ویرایش</th>
+                    @*     <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 100.512px;">رنگ بندی</th> *@
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.RowNumber</td>
+                            <td>@item.PersianName</td>
+                            <td>@item.CategoryName</td>
+                            <td>@item.Code</td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="ProductAttribute" asp-action="Index" asp-route-productId="@item.Id">
+                                    <i class="ti ti-align-box-center-middle me-0 me-sm-1 ti-xs text-info"></i>
+                                </a>
+                            </td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="ProductMedia" asp-action="Index" asp-route-productId="@item.Id">
+                                    <i class="ti ti-photo-up me-0 me-sm-1 ti-xs text-warning"></i>
+                                </a>
+                            </td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="Product" asp-action="Edit" asp-route-id="@item.Id">
+                                    <i class="ti ti-edit me-0 me-sm-1 ti-xs text-danger"></i>
+                                </a>
+                            </td>
+                          @*   <td>
+                                <a asp-area="Admin" asp-controller="ProductColor" asp-action="Index" asp-route-productId="@item.Id">
+                                    <i class="ti ti-dimensions me-0 me-sm-1 ti-xs text-success"></i>
+                                </a>
+                            </td> *@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="row mx-2 ">
+                <div class="col-md-12 text-center">
+                    @Html.PagedListPager((IPagedList)Model,
+                    page => Url.Action("Index", new
+                    {
+                    page,
+                    searchString = ViewData["searchString"],
+                    sort = ViewData["sort"],
+                    pageSize = ViewData["pageSize"]
+
+                    }),
+                    new PagedListRenderOptions
+                    {
+                    LinkToPreviousPageFormat = "قبلی",
+                    LinkToNextPageFormat = "بعدی",
+                    MaximumPageNumbersToDisplay = 5,
+                    DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+                    DisplayLinkToLastPage = PagedListDisplayMode.Never
+                    }
+                    )
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 p-md-5">
+            <button aria-label="نزدیک" class="btn-close btn-pinned" data-bs-dismiss="modal" type="button"></button>
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Modal -->
+@section Scripts{
+
+    <script>
+        function searchString(ele) {
+            if (event.key === 'Enter') {
+                location.href = "/../Admin/Product/Index?searchString=" + ele.value;
+            }
+        }
+    </script>
+    <script>
+        $("#pageSize").change(function () {
+            location.href = "/../Admin/Product/Index?pageSize=" + $("#pageSize").val();
+        })
+    </script>
+
+  
+}

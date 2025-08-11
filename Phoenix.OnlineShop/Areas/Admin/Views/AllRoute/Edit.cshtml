@@ -1,0 +1,30 @@
+﻿@model Phoenix.ViewModels.AdminPanel.AllRoute.EditRoute
+
+@{
+    Layout = null;
+}
+
+<div class="text-center mb-4">
+    <h3 class="mb-2">ویرایش مسیر</h3>
+    <p class="text-muted">این مسیر را برای نمایش به کاربر ادمین تصحیح کنیم</p>
+</div>
+<form asp-controller="AllRoute" asp-action="Edit" enctype="multipart/form-data" method="post" class="row fv-plugins-bootstrap5 fv-plugins-framework">
+    <div class="col-12 mb-3 fv-plugins-icon-container">
+        <label class="form-label">توضیحات نمایشی مسیر برای ادمین</label>
+        <input asp-for="@Model.ShowAdminDescription" autofocus="" class="form-control" type="text">
+        <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
+    </div>
+    <div class="col-12 mb-2">
+        <div class="form-check">
+            <input class="form-check-input" asp-for="@Model.ShowAdmin" type="checkbox">
+            <label class="form-check-label" >نمایش برای ادمین</label>
+        </div>
+    </div>
+    <div class="col-12 text-center demo-vertical-spacing">
+        <button class="btn btn-primary me-sm-3 me-1 waves-effect waves-light" type="submit">ایجاد دسترسی</button>
+        <button aria-label="بستن" class="btn btn-label-secondary waves-effect" data-bs-dismiss="modal" type="reset">
+            بستن
+        </button>
+    </div>
+    <input type="hidden">
+</form>

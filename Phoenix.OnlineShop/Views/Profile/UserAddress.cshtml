@@ -1,0 +1,104 @@
+﻿@model IEnumerable<Phoenix.ViewModels.WebSite.Address.MyAddress>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_ProfileLayout.cshtml";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">لیست آدرس ها</h5>
+        <div class="d-flex justify-content-between align-items-center row py-3 gap-3 gap-md-0">
+            <div class="col-md-4 product_status"></div>
+            <div class="col-md-4 product_category"></div>
+            <div class="col-md-4 product_stock"></div>
+        </div>
+    </div>
+    <div class="card-datatable table-responsive">
+        <div class="dataTables_wrapper dt-bootstrap5 no-footer">
+            <div class="card-header d-flex border-top rounded-0 flex-wrap py-2">
+               
+                <div class="d-flex justify-content-start justify-content-md-end align-items-baseline">
+                    <div class="dt-action-buttons d-flex flex-column
+align-items-start align-items-md-center justify-content-sm-center mb-3
+mb-md-0 pt-0 gap-4 gap-sm-0 flex-sm-row">
+                       
+                        <div class="dt-buttons d-flex flex-wrap">
+                            <a onclick='Create()' tabindex="0" class="dt-button add-new btn btn-primary ms-2 ms-sm-0 waves-effect waves-light">
+                                <span>
+                                    <i class="ti ti-plus me-0 me-sm-1 ti-xs"></i>
+                                    <span class="d-none d-sm-inline-block">افزودن آدرس جدید</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="datatables-products table dataTable no-footer dtr-column"  aria-describedby="DataTables_Table_0_info">
+                <thead class="border-top">
+                    <tr>
+                        <th class="control sorting_disabled dtr-hidden" style="width: 17.5625px; display: none;">
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 84.625px;">
+                            نام و نام خانوادگی
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 84.625px;">
+                            استان
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 84.625px;">
+                            شهر
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 190.625px;">
+                            آدرس 
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 84.625px;">
+                            کدپستی
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 84.625px;">
+                            موبایل
+                        </th>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.ProvinceName</td>
+                            <td>@item.CityName</td>
+                            <td>@item.CountiuedAddress</td>
+                            <td>@item.ZipCode</td>
+                            <td>@item.Mobile</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 p-md-5">
+            <button aria-label="نزدیک" class="btn-close btn-pinned" data-bs-dismiss="modal" type="button"></button>
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Modal -->
+@section Scripts{
+    <script>
+        function Create() {
+            $.ajax({
+                url: "/Profile/AddAddress/",
+                type: "Get",
+                data: {}
+            }).done(function (result) {
+                $('#myModal').modal('show');
+                $('.modal-body').html(result);
+            });
+        }
+    </script>
+
+}

@@ -1,0 +1,34 @@
+   .services {
+       margin-top: 100px;
+   }
+
+   .services-card {
+       width: 100%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+
+   }
+
+   .services-card-detail h4,
+   p {
+       text-align: center;
+       margin-top: 15px;
+   }
+
+   .services-card-detail-image {
+       display: flex;
+       justify-content: center;
+       align-items: center;
+   }
+
+   .services-card-detail-image img {
+       max-width: 100px;
+       object-fit: contain;
+       margin: auto;
+
+   }
+
+   .services-card-detail p {
+       color: var(--text-color);
+   }

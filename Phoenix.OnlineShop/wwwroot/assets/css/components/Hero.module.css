@@ -1,0 +1,19 @@
+.hero {
+    background-image: url('../../images/hero/background-hero.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 600px;
+}
+
+.hero-detail {
+    height: 600px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-detail h1,
+.hero-detail h2 {
+    color: white;
+    margin-bottom: 25px;
+}

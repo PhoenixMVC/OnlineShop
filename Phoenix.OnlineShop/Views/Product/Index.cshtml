@@ -1,0 +1,276 @@
+﻿@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+
+@model IEnumerable<Phoenix.ViewModels.WebSite.Product.ProductList>
+
+@{
+    ViewBag.Title = "محصولات برند و اورجینال | والمارت";
+    ViewBag.Description = "بهترین کیف و کفش های برند را یکجا ببینید ";
+    ViewBag.Keyword = "";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section content {
+    <link href="~/assets/css/productlist.css" rel="stylesheet" />
+    <link href="~/assets/css/pagedlist.css" rel="stylesheet" />
+}
+
+<div class="main">
+    <div id="sidebarmenu"></div>
+    <div id="header"></div>
+    <div id="navbar"></div>
+    <div id="logo"></div>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <ul>
+                        <li>
+                            <a href="index.html">خانه</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-slash"></i>
+                        </li>
+                        <li>لیست محصولات</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gap"></div>
+
+    <div class="productList">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-2">
+                    <div class="filter-product">
+                        <div class="filter-product-card">
+                            <h4>فیلترها</h4>
+                        </div>
+                    </div>
+                    <div class="filter-product">
+                        <div class="filter-product-card">
+                            <h4>برند</h4>
+                            <ul>
+                                @foreach (var item in ViewBag.Brands)
+                                {
+                                    <li>
+                                        <div class="form-check">
+                                            <input class="form-check-input brand-checkbox brand-checkbox"
+                                                   type="checkbox"
+                                                   value="@item.Id"
+                                                   id="brand_@item.Id" />
+                                            <label class="form-check-label" for="brand_@item.Id">
+                                                @item.PersianName
+                                            </label>
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="filter-product">
+                        <div class="filter-product-card">
+                            <h4>فروش ویژه</h4>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="onlyOff" />
+                                <label class="form-check-label">دارای تخفیف</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-product">
+                        <div class="filter-product-card">
+                            <h4>کالای موجود</h4>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="onlyAvailable" />
+                                <label class="form-check-label">فقط کالای موجود</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-10">
+                    <div class="productlist-advertise">
+                        <div id="advertise"></div>
+                    </div>
+                    <div class="product-list-control">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="product-list-control-filter">
+                                        <div class="product-list-control-filter-icon">
+                                            <span>
+                                                <i class="bi bi-sort-down"></i>
+                                                مرتب سازی بر اساس:
+                                            </span>
+                                        </div>
+                                        <div class="category-filter-section-1">
+                                            <select class="form-select form-select-sm" id="sortOrder">
+                                                <option value="0">مرتب سازی پیش فرض</option>
+                                                <option value="1">مرتب سازی بر اساس ارزان ترین</option>
+                                                <option value="2">مرتب سازی بر اساس جدیدترین</option>
+                                                <option value="3">مرتب سازی بر اساس پر بازدیدترین</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="container product-list-grid">
+                        <div class="row">
+                            @foreach (var item in Model)
+                            {
+                                <div class="col-12 col-lg-6 col-xl-4 d-flex justify-content-center">
+                                    <div class="brand-cart">
+                                        @if (item.DiscountTitle != "")
+                                        {
+                                            <div class="brand-cart-off-sign">
+                                                <span>@item.DiscountTitle</span>
+                                            </div>
+                                        }
+                                        <img src="~/images/products/@item.ImageName" />
+                                        <div class="brand-cart-detail">
+                                            <div class="brand-cart-first-title">
+                                                <h4 class="brand-cart-title">
+                                                    @item.Name
+                                                </h4>
+                                            </div>
+
+                                            <div class="brand-cart-first-off-percent">
+                                                <span class="brand-cart-price price-separator">@item.DiscountPrice تومان</span>
+                                                @if (item.DiscountValue != 0)
+                                                {
+                                                    <span class="brand-cart-real-price price-separator">@item.SalePrice تومان</span>
+                                                }
+                                            </div>
+
+                                            <button class="btn btn-dark">
+                                                <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">
+                                                    <i class="bi bi-arrow-left-short text-white"></i>
+                                                </a>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 page_number">
+                                <div class="row righttoleft">
+                                    <div class="col-md-12 text-center">
+                                        @Html.PagedListPager((IPagedList)Model, page => Url.Action("Index", new
+                                            {
+                                                page,
+                                                id = ViewBag.Id,
+                                                sortby = ViewBag.SortId,
+                                                brandIds = ViewBag.BrandChecked
+                                            }), new PagedListRenderOptions
+                                   {
+                                       LinkToPreviousPageFormat = "قبلی",
+                                       LinkToNextPageFormat = "بعدی",
+                                       MaximumPageNumbersToDisplay = 5,
+                                       DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+                                       DisplayLinkToLastPage = PagedListDisplayMode.Never
+                                   }
+                                                 )
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+</div>
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // بازیابی فیلترهای قبلی از URL و تنظیم وضعیت چک‌باکس‌ها
+            restoreFilters();
+
+            // گوش دادن به تغییرات در فیلترها
+            $('.brand-checkbox, #onlyAvailable, #onlyOff, #sortOrder').on('change', function () {
+                applyFilters();
+            });
+
+            // تابع برای اعمال فیلترها و تغییر URL
+            function applyFilters() {
+                let brandIds = [];
+                // let colors = [];
+                let sort = $('#sortOrder').val() || 0;
+                let isExist = $('#onlyAvailable').is(':checked');
+                let isOff = $('#onlyOff').is(':checked');
+
+                // برندهای انتخاب‌شده
+                $('.brand-checkbox:checked').each(function () {
+                    brandIds.push($(this).val());
+                });
+
+                // ساخت query string
+                let query = `/product?id=@ViewBag.Id&sortOrder=${sort}`;
+
+                if (brandIds.length > 0)
+                    query += `&brandIds=${brandIds.join(',')}`;
+
+                if (isExist)
+                    query += `&exist=true`;
+
+                if (isOff)
+                    query += `&off=true`;
+
+                // انتقال به URL جدید
+                window.location.href = query;
+            }
+
+            // تابع برای بازیابی فیلترهای قبلی از URL و تنظیم وضعیت چک‌باکس‌ها
+            function restoreFilters() {
+                const urlParams = new URLSearchParams(window.location.search);
+
+                // بازیابی برندهای انتخاب‌شده
+                let brandIds = urlParams.get('brandIds');
+                if (brandIds) {
+                    brandIds = brandIds.split(',');
+                    $('.brand-checkbox').each(function () {
+                        if (brandIds.includes($(this).val())) {
+                            $(this).prop('checked', true);
+                        }
+                    });
+                }
+
+                // بازیابی وضعیت "فقط کالاهای موجود"
+                let isExist = urlParams.get('exist');
+                if (isExist) {
+                    $('#onlyAvailable').prop('checked', true);
+                }
+
+                // بازیابی وضعیت "دارای تخفیف"
+                let isOff = urlParams.get('off');
+                if (isOff) {
+                    $('#onlyOff').prop('checked', true);
+                }
+
+                // بازیابی وضعیت مرتب‌سازی
+                let sort = urlParams.get('sortOrder');
+                if (sort) {
+                    $('#sortOrder').val(sort);
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,91 @@
+﻿@model Phoenix.ViewModels.AdminPanel.ProductMedia.Create
+    <style>
+        .image-upload > input {
+            display: none;
+        }
+        </style>
+@{
+    Layout = null;
+}
+<link href="~/adminlayout/assets/vendor/libs/select2/select2.css" rel="stylesheet">
+
+<div class="text-center mb-4">
+    <h3 class="address-title mb-2">افزودن عکس یا ویدئوی جدید</h3>
+    <p class="text-muted address-subtitle">افزودن عکس یا ویدئوی جدید</p>
+</div>
+<form asp-controller="ProductMedia" asp-action="Create" enctype="multipart/form-data" method="post" class="row g-3 fv-plugins-bootstrap5 fv-plugins-framework">
+
+    <div class="col-12 col-md-12 fv-plugins-icon-container">
+        <label class="form-label">توضیحات</label>
+        <input asp-for="Description" class="form-control" placeholder="توضیحات" type="text">
+        <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
+    </div>
+    <div class="col-12 col-md-6 mb-2">
+        <div class="form-check">
+            <input class="form-check-input" asp-for="@Model.IsImage" type="checkbox">
+            <label class="form-check-label">مدیا عکس است؟</label>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 mb-2">
+        <div class="form-check">
+            <input class="form-check-input" asp-for="@Model.IsVideo" type="checkbox">
+            <label class="form-check-label">مدیا فیلم است؟</label>
+        </div>
+    </div>
+    <div class="col-12 mb-2">
+        <div class="form-check">
+            <input class="form-check-input" asp-for="@Model.IsDefault" type="checkbox">
+            <label class="form-check-label">مدیا پیش فرض است؟</label>
+        </div>
+    </div>
+    <div class="col-12 col-md-12 fv-plugins-icon-container">
+            <div >
+                <div >
+                    <h6 class=" font-weight-bold">تصویر یا ویدئو</h6>
+                    <div >
+                        <div class="image-upload">
+                            <label for="ImageNameUpload">
+                            <img src="~/adminlayout/assets/img/imageupload/upload.png" width="40" height="40"  />
+                            </label>
+                        <input  type="file" name="MediaUpload" id="ImageNameUpload" onchange="ShowPreviewImage(this)" />
+                        </div>
+                        <br />
+                    <img id="ImgPrevName" src="~/adminlayout/assets/img/imageupload/emptyimg.jpg" width="70" height="70"  />
+                    </div>
+            </div>
+            </div>
+        </div>
+  <input hidden asp-for="ProductId" value="@ViewBag.ProductId" />
+    <div class="col-12  text-center mt-5">
+        <button class="btn btn-primary me-sm-3 me-1 waves-effect waves-light" type="submit">ارسال اطلاعات</button>
+        <button class="btn btn-label-secondary waves-effect" data-bs-dismiss="modal" type="reset"> بازگشت</button>
+    </div>
+</form>
+
+
+
+<script src="~/adminlayout/assets/vendor/libs/select2/select2.js"></script>
+<script src="~/adminlayout/assets/vendor/libs/select2/i18n/fa.js"></script>
+<script src="~/adminlayout/assets/js/forms-selects.js"></script>
+
+<script type="text/javascript">
+    $(".select").select2({
+        maximumInputLength: 20,
+        dir: "rtl",
+    });
+</script>
+
+<script type="text/javascript">
+    function ShowPreviewImage(input) {
+        if (input.files && input.files[0]) {
+            var ImageDir = new FileReader();
+            ImageDir.onload = function (e) {
+                $('#ImgPrevName').attr('src', e.target.result);
+            }
+            ImageDir.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+
+<script src="~/adminlayout/assets/vendor/libs/cleavejs/cleave.js"></script>
+<script src="~/adminlayout/assets/js/forms-extras.js"></script>

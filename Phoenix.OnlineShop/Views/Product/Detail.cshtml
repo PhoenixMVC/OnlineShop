@@ -1,0 +1,641 @@
+﻿@model Phoenix.ViewModels.WebSite.Product.ProductDetail
+
+@{
+    ViewBag.Title = "@Model.Title | والمارت";
+    ViewBag.Description = "بهترین کیف و کفش های برند را یکجا ببینید ";
+    ViewBag.Keyword = "";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section content {
+    <link href="~/assets/css/product.css" rel="stylesheet" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="~/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/assets/css/main.css" rel="stylesheet" />
+    <link href="~/assets/css/components/Sidenavigation.module.css"
+          rel="stylesheet" />
+    <link href="~/assets/css/components/ProductGrid.module.css"
+          rel="stylesheet" />
+    <link href="~/assets/css/components/Tabs.module.css" rel="stylesheet" />
+    <link href="~/assets/css/product.css" rel="stylesheet" />
+}
+
+<body>
+    <div class="main">
+        <div id="sidebarmenu"></div>
+        <div id="header"></div>
+        <div id="navbar"></div>
+        <div id="logo"></div>
+        <div class="breadcrumb">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <ul>
+                            <li>
+                                <a href="index.html">خانه</a>
+                            </li>
+                            <li>
+                                <i class="bi bi-slash"></i>
+                            </li>
+                            <li>
+                                <a href="index.html">لیست محصولات</a>
+                            </li>
+                            <li>
+                                <i class="bi bi-slash"></i>
+                            </li>
+                            <li>کفش @Model.BrandName مدل @Model.Model @Model.Name</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-lg-5">
+                        <div class="container">
+                            <!-- اسلاید تصاویر -->
+                            <div class="main-slider">
+                                @foreach (var item in Model.ProductImageLists.Select((value, index) => new { value, index }))
+                                {
+                                    <div class="mySlides">
+                                        <img src="~/images/products/@item.value.ImageName"
+                                             style="width: 100%;" />
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- تصاویر کوچک -->
+                            <div class="row mt-2">
+                                @foreach (var item in Model.ProductImageLists.Select((value, index) => new { value, index }))
+                                {
+                                    <div class="col-2">
+                                        <img class="demo cursor"
+                                             src="~/images/products/@item.value.ImageName"
+                                             style="width: 100%; border-radius: 8px;"
+                                             data-index="@item.index"
+                                             alt="Thumbnail @item.index" />
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-7">
+                        <div class="product-detail-shop">
+                            <h4>کفش @Model.BrandName مدل @Model.Model @Model.Name</h4>
+
+                        </div>
+                        <div class="product-detail-shop">
+                           @*  <div class="brand-cart-first-off-percent">
+                                <span id="finalPrice" class="brand-cart-price price-separator">@Model.OptionPriceLists[0].FinalPrice تومان </span>
+                                @if (@Model.OptionPriceLists[0].DiscountValue != 0)
+                                {
+                                    <span id="salePrice" class="brand-cart-real-price price-separator">@Model.OptionPriceLists[0].SalePrice تومان </span>
+                                    <span id="discountPercent" class="brand-cart-off-percent"> @Model.OptionPriceLists[0].DiscountValue % </span>
+                                }
+                            </div> *@
+                            <div class="brand-cart-first-off-percent">
+                                <span id="finalPrice" class="brand-cart-price price-separator">
+                                    @Model.OptionPriceLists[0].FinalPrice تومان
+                                </span>
+
+                                @if (Model.OptionPriceLists[0].DiscountValue != 0)
+                                {
+                                    <span id="salePrice" class="brand-cart-real-price price-separator">
+                                        @Model.OptionPriceLists[0].SalePrice تومان
+                                    </span>
+                                    <span id="discountPercent" class="brand-cart-off-percent">
+                                        @Model.OptionPriceLists[0].DiscountValue %
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span id="salePrice" class="brand-cart-real-price price-separator" style="display:none;"></span>
+                                    <span id="discountPercent" class="brand-cart-off-percent" style="display:none;"></span>
+                                }
+                            </div>
+
+                            <div class="product-detail-shop-property">
+                                <ul>
+                                    <li>
+                                        <span> موجودی: </span>
+                                        <span> موجود </span>
+                                    </li>
+                                    <li>
+                                        <span> برند: </span>
+                                        <span> @Model.BrandName </span>
+                                    </li>
+                                    <li>
+                                        <span> مناسب برای: </span>
+                                        <span> @Model.CategoryName </span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="product-detail-shop">
+                            <div class="product-detail-shop-property">
+                                <ul>
+                                    <li>
+                                        <span> انتخاب سایز: </span>
+                                        <span>
+                                            <div class="category-filter-section-1">
+                                                <select id="optionPriceId" class="form-select form-select-sm">
+                                                    <!-- سایزهای محصول به صورت داینامیک از مدل ارسال می‌شود -->
+                                                    @foreach (var option in Model.OptionPriceLists)
+                                                    {
+                                                        <option value="@option.Id">@option.Name</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="product-detail-shop">
+                            <div class="product-detail-shop-quantity">
+                                <div class="">
+                                    <div class="counter">
+                                        <button id="increment-btn">+</button>
+                                        <div id="counter-value">0</div>
+                                        <button id="decrement-btn" disabled>-</button>
+                                    </div>
+                                    <div id="message" class="counter-message"></div>
+                                </div>
+                                <div class="product-detail-shop-btn me-auto">
+                                    <button id="btnAddCart" class="btn">
+                                        <i class="bi bi-cart3"></i>
+                                        افزورن به سبد خرید
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-detail-shop">
+                            <div class="product-detail-shop-share">
+                                <!-- لینک اشتراک‌گذاری در تلگرام -->
+                                <a href="https://t.me/share/url?url=https://example.com&text=Check%20this%20out!" target="_blank" class="btn btn-teleg">
+                                    <i class="bi bi-telegram"></i>
+                                    اشتراک‌گذاری در تلگرام
+                                </a>
+
+                                <!-- لینک اشتراک‌گذاری در اینستاگرام (در حال حاضر اینستاگرام اجازه اشتراک‌گذاری لینک مستقیم رو نمیده) -->
+                                <a href="https://www.instagram.com/" target="_blank" class="btn btn-insta">
+                                    <i class="bi bi-instagram"></i>
+                                    اشتراک‌گذاری در اینستاگرام
+                                </a>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mt-5">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="product-info">
+                            <div class="policy-0-0">
+                                <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active"
+                                                id="pills-invest-tab"
+                                                data-bs-toggle="pill"
+                                                data-bs-target="#pills-invest"
+                                                type="button"
+                                                role="tab"
+                                                aria-controls="pills-invest"
+                                                aria-selected="true">
+                                            توضیحات
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link"
+                                                id="pills-depo-tab"
+                                                data-bs-toggle="pill"
+                                                data-bs-target="#pills-depo"
+                                                type="button"
+                                                role="tab"
+                                                aria-controls="pills-depo"
+                                                aria-selected="false">
+                                            مشخصات کلی
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link"
+                                                id="pills-draw-tab"
+                                                data-bs-toggle="pill"
+                                                data-bs-target="#pills-draw"
+                                                type="button"
+                                                role="tab"
+                                                aria-controls="pills-draw"
+                                                aria-selected="false">
+                                            نظرات
+                                            <span>0</span>
+                                        </button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content" id="pills-tabContent">
+                                    <div class="tab-pane fade show active"
+                                         id="pills-invest"
+                                         role="tabpanel"
+                                         aria-labelledby="pills-invest-tab"
+                                         tabindex="0">
+                                        <div class="container">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="product-info-text">
+                                                        @Html.Raw(Model.Description)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade"
+                                         id="pills-depo"
+                                         role="tabpanel"
+                                         aria-labelledby="pills-depo-tab"
+                                         tabindex="0">
+                                        <div class="container">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="product-info-property">
+                                                        <ul>
+                                                            @foreach (var item in Model.ProductAttributeLists)
+                                                            {
+                                                                <li class="d-flex mb-2">
+                                                                    <div class="tech_title p-2">
+                                                                        <span>@item.AttributeName</span>
+                                                                    </div>
+                                                                    <div class="tech_value p-2">
+                                                                        <span>@item.AttributeValue</span>
+                                                                    </div>
+                                                                </li>
+                                                            }
+
+                                                            <li class="d-flex mb-2">
+                                                                <div class="tech_title p-2">
+                                                                    <span>کشور سازنده</span>
+                                                                </div>
+                                                                <div class="tech_value p-2">
+                                                                    <span>ایران</span>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade"
+                                         id="pills-draw"
+                                         role="tabpanel"
+                                         aria-labelledby="pills-draw-tab"
+                                         tabindex="0">
+                                        <div class="container">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div id="comments" class="tabcontent">
+                                                        <h5>نظرات کاربران</h5>
+                                                        <h6 class="mt-3">
+                                                            برای افزودن نظر وارد حساب کاربری خود شوید.
+                                                        </h6>
+                                                        <div class="type-2 mt-3">
+                                                            <div class="bt-2">
+                                                                <a href=""
+                                                                   class="btn btn-2"
+                                                                   data-bs-toggle="modal"
+                                                                   data-bs-target="#exampleModal">
+                                                                    <span class="txt">ارسال دیدگاه جدید</span>
+                                                                    <span class="round">
+                                                                        <i class="bi bi-chevron-right"></i>
+                                                                    </span>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="container mx-auto">
+                                                            <div class="row"
+                                                                 style="
+                                    border-top: 1px solid #eee;
+                                    margin-top: 10px;
+                                  ">
+                                                                <div class="col-sm-12 col-md-3">
+                                                                    <div class="user_info_comment">
+                                                                        <p>زهرا ملک آرا</p>
+                                                                        <p>14 آبان 1403</p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-12 col-md-8"
+                                                                     style="border-right: 1px solid #eee">
+                                                                    <div class="nazar_wraper">
+                                                                        <div class="brand-cart-ranking-star">
+                                                                            <i class="bi bi-star-fill"></i>
+                                                                            <i class="bi bi-star-fill"></i>
+                                                                            <i class="bi bi-star-fill"></i>
+                                                                            <i class="bi bi-star"></i>
+                                                                            <i class="bi bi-star"></i>
+                                                                        </div>
+                                                                        <div class="matn_nazar">
+                                                                            لورم ایپسوم متن ساختگی با تولید سادگی
+                                                                            نامفهوم از صنعت چاپ و با استفاده از
+                                                                            طراحان گرافیک است.
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row"
+                                                                 style="
+                                    border-top: 1px solid #eee;
+                                    margin-top: 10px;
+                                  ">
+                                                                <div class="col-sm-12 col-md-3">
+                                                                    <div class="user_info_comment">
+                                                                        <p>زهرا ملک آرا</p>
+                                                                        <p>تاریخ 14 آبان 1403</p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-12 col-md-8"
+                                                                     style="border-right: 1px solid #eee">
+                                                                    <div class="nazar_wraper">
+                                                                        <div class="brand-cart-ranking-star">
+                                                                            <i class="bi bi-star-fill"></i>
+                                                                            <i class="bi bi-star-fill"></i>
+                                                                            <i class="bi bi-star-fill"></i>
+                                                                            <i class="bi bi-star-fill"></i>
+                                                                            <i class="bi bi-star"></i>
+                                                                        </div>
+                                                                        <div class="matn_nazar">
+                                                                            لورم ایپسوم متن ساختگی با تولید سادگی
+                                                                            نامفهوم از صنعت چاپ و با استفاده از
+                                                                            طراحان گرافیک است.
+                                                                        </div>
+                                                                        <div class="response">
+                                                                            <h6>پاسخ:</h6>
+                                                                            <p>
+                                                                                با تشکر از ثبت نظر بله این کالا موجود
+                                                                                هست.
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-title">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-center">
+                                <h3>محصولات مربوط</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="row">
+                </div>
+            </div>
+        </div>
+
+        <div id="footer"></div>
+        <div class="modal fade"
+             id="exampleModal"
+             tabindex="-1"
+             aria-labelledby="exampleModalLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-fullscreen-md-down">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="exampleModalLabel">
+                            <i class="bi bi-chat-left-text"></i>
+                            ارسال دیدگاه
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="row mx-auto">
+                                <div class="col-12">
+                                    <img class="cart-image"
+                                         src="~/assets/images/brands/1.png" />
+                                    <span class="cart-title">
+                                        کفش نایک Air Jordan مدل مردانه
+                                    </span>
+                                </div>
+                                <div class="col-12">
+                                    <div class="mt-3">
+
+                                        <h6>میزان رضایت</h6>
+                                        <div class="brand-cart-ranking-star">
+                                            <i class="bi bi-star"></i>
+                                            <i class="bi bi-star"></i>
+                                            <i class="bi bi-star"></i>
+                                            <i class="bi bi-star"></i>
+                                            <i class="bi bi-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="mt-3">
+                                        <label for="exampleFormControlTextarea1"
+                                               class="form-label">نوشتن دیدگاه</label>
+                                        <textarea class="form-control"
+                                                  id="exampleFormControlTextarea1"
+                                                  rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button"
+                                class="btn btn-close-custom"
+                                data-bs-dismiss="modal">
+                            بستن
+                        </button>
+                        <button type="button" class="btn btn-save">ثبت دیدگاه</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</body>
+
+@section scripts {
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/assets/js/components/dropdown.js"></script>
+    <script src="~/assets/js/counter.js"></script>
+    <script src="~/assets/js/slideproduct.js"></script>
+    <script src="~/vendor/bootstrap/js/bootstrap.bundle.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // نمایش اسلاید مشخص شده
+            function currentSlide(n) {
+                var slides = $(".mySlides");
+                if (n > slides.length) { n = 1; }
+                if (n < 1) { n = slides.length; }
+                slides.hide();  // مخفی کردن تمام اسلایدها
+                $(slides[n - 1]).show();  // نمایش اسلاید انتخابی
+            }
+
+            // آغاز نمایش اسلایدها
+            currentSlide(1);  // نمایش اولین اسلاید به طور پیش‌فرض
+
+            // کلیک روی تصویر کوچک برای نمایش اسلاید مربوطه
+            $(".demo").click(function() {
+                var index = $(this).data("index") + 1; // گرفتن ایندکس از data-attribute و اضافه کردن 1 برای تطابق
+                currentSlide(index);  // نمایش اسلاید مطابق با ایندکس
+            });
+        });
+    </script>
+    <script>
+        var pricesList = @Html.Raw(Model.PriceList);
+
+        $(document).ready(function () {
+            let initialVal = $("#optionPriceId").val();
+            let initialItem = pricesList["i_" + initialVal];
+
+            if (parseInt(initialItem.discountvalue) !== 0) {
+                $("#salePrice").text(initialItem.saleprice).show();
+                $("#discountPercent").text(initialItem.discountvalue + " %").show();
+            } else {
+                $("#salePrice").hide();
+                $("#discountPercent").hide();
+            }
+
+            $("#optionPriceId").change(function () {
+                let val = $(this).val();
+                let item = pricesList["i_" + val];
+
+                $("#finalPrice").text(item.finalprice);
+
+                if (parseInt(item.discountvalue) !== 0) {
+                    $("#salePrice").text(item.saleprice).show();
+                    $("#discountPercent").text(item.discountvalue + " %").show();
+                } else {
+                    $("#salePrice").hide();
+                    $("#discountPercent").hide();
+                }
+            });
+        });
+    </script>
+
+@*     <script>
+        var pricesList = @Html.Raw(Model.PriceList)
+        $(document).ready(function () {
+            $("#optionPriceId").change(function () {
+                let val = $(this).val();
+                let item = pricesList["i_" + val];
+
+                $("#finalPrice").text(item.finalprice);
+
+                if (parseInt(item.discountvalue) !== 0) {
+                    $("#salePrice").text(item.saleprice).show();
+                    $("#discountPercent").text(item.discountvalue).show();
+                } else {
+                    $("#salePrice").hide();
+                    $("#discountPercent").hide();
+                }
+            });
+        });
+    </script> *@
+
+    <script>
+        $(document).ready(function(){
+            let counter = 0;
+            const max = 10;
+            const $msg = $('#message');
+            let firstLoad = true;
+
+            function showMessage(text) {
+                $msg.text(text)
+                    .css({ opacity: 1, visibility: 'visible' });
+            }
+
+            function hideMessage() {
+                $msg.css({ opacity: 0, visibility: 'hidden' });
+            }
+
+            function updateCounterDisplay() {
+                $('#counter-value').text(counter);
+
+                // کنترل دکمه‌ها
+                $('#decrement-btn').prop('disabled', counter <= 0);
+                $('#increment-btn').prop('disabled', counter >= max);
+
+                // پیام‌ها
+                if (counter <= 0 && !firstLoad) {
+                    showMessage('حداقل مقدار رسیدید.');
+                } else if (counter >= max) {
+                    showMessage('حداکثر مقدار رسیدید.');
+                } else {
+                    hideMessage();
+                }
+
+                firstLoad = false;
+            }
+
+            $('#increment-btn').click(function() {
+                if (counter < max) {
+                    counter++;
+                    updateCounterDisplay();
+                }
+            });
+
+            $('#decrement-btn').click(function() {
+                if (counter > 0) {
+                    counter--;
+                    updateCounterDisplay();
+                }
+            });
+
+            updateCounterDisplay(); // مقدار اولیه
+        });
+    </script>
+    <script>
+        $(document).on("click", "#btnAddCart", function () {
+            const data = {
+                productid: @Model.Id,
+                priceoptionvalueid: $("#optionPriceId").val()
+            };
+
+            $.post({
+                url: "/Cart/AddToCart",
+                data: JSON.stringify(data),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json"
+            }).done(function (result) {
+                if (result.id === 1) {
+                    window.location.href = "/Cart/Index";
+                } else {
+                    alert("خطا");
+                }
+            }).fail(function () {
+                alert("خطا در ارتباط با سرور");
+            });
+        });
+    </script>
+
+   
+}

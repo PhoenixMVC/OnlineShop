@@ -1,0 +1,56 @@
+﻿@model Phoenix.ViewModels.AdminPanel.Price.Create
+
+@{
+    Layout = null;
+}
+<link href="~/adminlayout/assets/vendor/libs/select2/select2.css" rel="stylesheet">
+
+<div class="text-center mb-4">
+    <h3 class="address-title mb-2">افزودن قیمت یا موجودی جدید</h3>
+    <p class="text-muted address-subtitle">اضافه کردن قیمت یا موجودی</p>
+</div>
+<form asp-controller="Price" asp-action="Create" enctype="multipart/form-data" method="post" class="row g-3 fv-plugins-bootstrap5 fv-plugins-framework">
+
+    <div class="col-12 col-md-6">
+        <label class="form-label"> دسته بندی پارامتر</label>
+        <div class="position-relative">
+            <select asp-for="OptionValueId" asp-items="@(new SelectList(@ViewBag.OptionValue, "Id", "Name"))" class="select2 form-select select2-hidden-accessible">
+            </select>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 fv-plugins-icon-container">
+        <label class="form-label">موجودی</label>
+        <input asp-for="InitialInventory" class="form-control" placeholder="مقدار" type="text">
+        <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
+    </div>
+    <div class="col-12 col-md-6 fv-plugins-icon-container">
+        <label class="form-label">قیمت خرید</label>
+        <input asp-for="PurchasePrice" class="form-control" placeholder="مقدار" type="text">
+        <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
+    </div>
+    <div class="col-12 col-md-6 fv-plugins-icon-container">
+        <label class="form-label">قیمت فروش در سایت</label>
+        <input asp-for="SalesPrice" class="form-control" placeholder="مقدار" type="text">
+        <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
+    </div>
+    <div class="col-12  text-center mt-5">
+        <button class="btn btn-primary me-sm-3 me-1 waves-effect waves-light" type="submit">ارسال اطلاعات</button>
+        <button class="btn btn-label-secondary waves-effect" data-bs-dismiss="modal" type="reset"> بازگشت</button>
+    </div>
+    <input asp-for="ProductId" value="@ViewBag.ProductId" type="hidden">
+</form>
+
+
+
+<script src="~/adminlayout/assets/vendor/libs/select2/select2.js"></script>
+<script src="~/adminlayout/assets/vendor/libs/select2/i18n/fa.js"></script>
+<script src="~/adminlayout/assets/js/forms-selects.js"></script>
+
+<script type="text/javascript">
+    $(".select").select2({
+        maximumInputLength: 20,
+        dir: "rtl",
+    });
+</script>
+<script src="~/adminlayout/assets/vendor/libs/cleavejs/cleave.js"></script>
+<script src="~/adminlayout/assets/js/forms-extras.js"></script>

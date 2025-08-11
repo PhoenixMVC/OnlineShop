@@ -1,0 +1,176 @@
+/* SIDE NAVBAR */
+.side-navbar {
+    width: 0;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--bg-light-color);
+    transition: width 0.5s;
+    box-shadow: 0 0 0.625rem rgba(0, 0, 0, 0.2);
+    overflow: auto;
+    display: none;
+    z-index: 3000;
+}
+
+.side-navbar::-webkit-scrollbar {
+    width: 7px;
+}
+
+.side-navbar::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px grey;
+    border-radius: 10px;
+}
+
+.side-navbar::-webkit-scrollbar-thumb {
+    background: rgba(191, 192, 192, 1);
+    border-radius: 10px;
+}
+
+.side-navbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(79, 93, 117, 1);
+}
+
+/* Top section of sidebar */
+.side-nav-up {
+    height: 40px;
+    background-color: var(--forth-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.side-nav-up span a {
+    padding: 10px;
+    color: var(--secondary-color);
+}
+
+/* Main navigation items */
+.side-navbar ul {
+    padding-right: 0;
+}
+
+.side-navbar ul li.nav-item {
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 10px;
+    cursor: pointer;
+    margin: 4px;
+    border-radius: 10px;
+    color: var(--forth-color);
+}
+
+.side-navbar ul li.nav-item:hover {
+    color: var(--forth-color);
+    background-color: var(--first-color);
+}
+
+.side-navbar ul li.nav-item .nav-link:active {
+    background-color: var(--first-color);
+}
+
+.side-navbar ul li.nav-item.active {
+    background-color: var(--third-color);
+    color: var(--bg-light-color);
+}
+
+/********************************ADD FOR a TAG*********************************************************/
+.side-navbar ul li.nav-item a{
+  
+    color: var(--forth-color);
+}
+
+.side-navbar ul li.nav-item:hover a{
+    color: var(--forth-color);
+    background-color: var(--first-color);
+}
+
+
+/********************************ADD FOR a TAG*********************************************************/
+
+
+
+
+
+/* Style for submenu */
+.submenu {
+    list-style: none;
+    padding-left: 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out;
+}
+
+.side-navbar ul li.open .submenu {
+    max-height: 300px;
+}
+.side-navbar ul li .submenu li{
+    padding: 15px;
+    border-bottom: 2px solid var(--bg-light-color);
+}
+/* Contact section in sidebar */
+.side-nav-contact {
+    padding-top: 10px;
+    border-bottom: 1px solid var(--first-color);
+    width: 90%;
+    margin: 10px auto;
+}
+
+.side-nav-contact div {
+    font-size: 14px;
+    text-align: right;
+}
+
+.side-nav-contact li div {
+    color: #22262A;
+    padding: 10px;
+}
+
+.side-nav-contact li div img {
+    width: 25px;
+    height: 25px;
+}
+
+/* Display sidebar when active */
+.is-active {
+    display: block;
+    width: 280px;
+}
+@media screen and (min-width:992px) {
+    .side-navbar {
+        display: none;
+    }
+
+    .mobile-header {
+        display: none;
+    }
+}
+
+
+@media screen and (max-width:992px) {
+
+    #header {
+        display: none;
+    }
+
+    .panel-detail-body-404 {
+        padding: 10px;
+        background-color: white;
+        border-radius: 10px;
+        width: 95%;
+        margin: auto;
+        margin-top: 30px;
+    }
+
+    .sad-face img {
+        width: 150px;
+    }
+
+    .title-number {
+        font-size: 50px;
+        font-family: montserrat, sans-serif;
+        margin: 0;
+        color: var(--main-color);
+        text-transform: uppercase;
+    }
+
+}

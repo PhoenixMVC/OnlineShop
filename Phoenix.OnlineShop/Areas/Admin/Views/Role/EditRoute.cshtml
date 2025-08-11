@@ -1,0 +1,115 @@
+﻿@model IEnumerable<Phoenix.ViewModels.AdminPanel.Role.GetAllRouteForAdmin>
+
+@{
+    ViewData["Title"] = "EditRoute";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 order-0 order-md-0">
+        <div class="card mb-4">
+            <!-- Notifications -->
+            <div class="card-header">
+                <h5 class="card-title mb-1">تنظیمات دسترسی</h5>
+                <span> با مدیریت آیتم های زیر دسترسی به صفحات را به نقش موردنظر تعیین کنید</span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive border rounded">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th class="text-nowrap">صفحه مورد نظر</th>
+                                <th class="text-nowrap text-center">دسترسی</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach(var item in Model)
+                            {
+                                <tr>
+                                    <td class="text-nowrap">@item.ShowAdminDescription</td>
+                                    <td>
+                                        <div class="form-check d-flex justify-content-center">
+                                            <input id="@item.Id" class="form-check-input routeshowadmin"
+                                                    type="checkbox" value="@item.Id" checked="@item.IsAthorized">
+                                        </div>
+                                    </td>                                   
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-body pt-0">
+                <input id="roleId" value="@ViewBag.RoleId" hidden />
+                <button id="saveAll" class="btn btn-primary me-2 waves-effect waves-light" type="submit">ذخیره تغییرات</button>
+                <a asp-controller="Role" asp-action="Index" class="btn btn-label-secondary waves-effect" type="reset">صرف نظر</a>
+            </div>
+            <!-- /Notifications -->
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/adminlayout/assets/vendor/libs/sweetalert2/sweetalert2.js"></script>
+    <script src="~/adminlayout/assets/js/extended-ui-sweetalert2.js"></script>
+    <script>
+        i = 0;
+        $('#saveAll').click(function () {
+            //  var arr = [];
+
+            var stuffs = new Array();
+
+            $('.routeshowadmin:checked').each(function () {
+                // arr[i++] = $(this).val();
+                var stuff = {};
+                stuff.Id = $(this).val();
+
+                stuffs.push(stuff);
+
+            });
+            var roleid = $("#roleId").val();
+            console.log(stuffs);
+            var x = { items: stuffs, roleId: roleid };
+            $.ajax({
+
+                url: "/Admin/Role/EditRoute",
+                type: "Post",
+                data: JSON.stringify(x),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (result) {
+                    if (result.id == 1) {
+                        Swal.fire({
+                            position: 'top-start',
+                            icon: 'success',
+                            title: 'عملیات مورد نظر انجام شد',
+                            showConfirmButton: false,
+                            timer: 1500,
+                            customClass: {
+                                confirmButton: 'btn btn-primary waves-effect waves-light'
+                            },
+                            buttonsStyling: false
+                        });
+                    }
+                    else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'خطا...',
+                            text: 'متاسفانه مشکلی وجود دارد!',
+                            customClass: {
+                                confirmButton: 'btn btn-primary waves-effect waves-light'
+                            },
+                            buttonsStyling: false
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+
+}
+
+
+
+
+
+

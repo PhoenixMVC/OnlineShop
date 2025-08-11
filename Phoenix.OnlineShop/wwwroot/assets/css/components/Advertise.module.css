@@ -1,0 +1,37 @@
+  .advertise {
+      background-color: var(--first-color);
+  }
+
+  .advertise-text {
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: end;
+  }
+
+  .advertise-text h1,
+  p,
+  a {
+      color: white;
+  }
+
+  .advertise-text a {
+      border-bottom: 2px solid white;
+  }
+
+  .advertise-image {
+      display: flex;
+      justify-content: start;
+      margin-top: -70px;
+      margin-right: -20px;
+  }
+
+  .advertise-image img {
+      width: 580px;
+  }
+
+  @media screen and (max-width: 992px) {
+      .advertise-image img {
+          width: 380px;
+      }
+  }

@@ -1,0 +1,81 @@
+﻿@model Phoenix.ViewModels.WebSite.Address.AddAddress
+
+@{
+    Layout = null;
+}
+<link href="~/adminlayout/assets/vendor/libs/select2/select2.css" rel="stylesheet">
+
+<div class="text-center mb-4">
+    <h3 class="address-title mb-2">افزودن آدرس جدید</h3>
+    <p class="text-muted address-subtitle">اضافه کردن آدرس جدید</p>
+</div>
+@if (TempData["Message"] != null)
+{
+    <div class="@TempData["Style"] mt-4">@Html.Raw(@TempData["Message"])</div>
+}
+<div class="righttoleft text-danger" asp-validation-summary="ModelOnly"></div>
+<form asp-controller="Profile" asp-action="AddAddress" enctype="multipart/form-data" method="post" class="row g-3 fv-plugins-bootstrap5 fv-plugins-framework">
+
+    <div class="col-6 col-md-6 ">
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" type="text">
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="col-6 col-md-6 ">
+        <label asp-for="LastName" class="form-label"></label>
+        <input asp-for="LastName" class="form-control" type="text">
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+
+        <div class="col-12 col-lg-6">
+            <label asp-for="ProvinceId" class="form-label form-label-profile"></label>
+            <select class="select2 form-select select2-hidden-accessible"
+                asp-for="ProvinceId" id="ProvinceId" name="ProvinceId" asp-items="@(new SelectList(ViewBag.ListOfProvince, "Id", "Name"))">
+                    <option value="" selected="selected">
+                        استان
+                    </option>
+            </select>
+            <span asp-validation-for="ProvinceId" class="text-danger"></span>
+        </div>
+        <div class="col-12 col-lg-6">
+            <label asp-for="CityId" class="form-label form-label-profile"></label>
+        <select asp-for="CityId" id="CityId" name="CityId" class="select2 form-select select2-hidden-accessible" asp-items="@(new SelectList(string.Empty,"Id","Name"))">
+                    <option value="" selected="selected">
+                        شهر
+                    </option>
+            </select>
+            <span asp-validation-for="CityId" class="text-danger"></span>
+        </div>
+  
+    <div class="col-12 col-md-12">
+        <label asp-for="CountiuedAddress" class="form-label"></label>
+        <textarea asp-for="CountiuedAddress" class="form-control" type="text" rows="2"></textarea>
+        <span asp-validation-for="CountiuedAddress" class="text-danger"></span>
+    </div>
+    <div class="col-6 col-md-6 ">
+        <label asp-for="ZipCode" class="form-label"></label>
+        <input asp-for="ZipCode" class="form-control" type="text">
+        <span asp-validation-for="ZipCode" class="text-danger"></span>
+    </div>
+    <div class="col-6 col-md-6" >
+        <label asp-for="Mobile" class="form-label"></label>
+        <input asp-for="Mobile" class="form-control"type="text">
+        <span asp-validation-for="Mobile" class="text-danger"></span>
+    </div>
+    <div class="col-12  text-center mt-5">
+        <button class="btn btn-primary me-sm-3 me-1 waves-effect waves-light" type="submit">ارسال اطلاعات</button>
+        <button class="btn btn-label-secondary waves-effect" data-bs-dismiss="modal" type="reset"> بازگشت</button>
+    </div>
+</form>
+
+<script src="~/adminlayout/assets/vendor/libs/select2/i18n/fa.js"></script>
+<script src="~/adminlayout/assets/js/forms-selects.js"></script>
+
+<script src="~/adminlayout/assets/vendor/libs/cleavejs/cleave.js"></script>
+<script src="~/adminlayout/assets/js/forms-extras.js"></script>
+<script src="~/assets/js/location-dropdown.js"></script>
+<script>
+    $(document).ready(function () {
+        bindProvinceToCity("#ProvinceId", "#CityId", "/Common/GetCitiesByProvince", "شهر خود را انتخاب کنید");
+    });
+</script>

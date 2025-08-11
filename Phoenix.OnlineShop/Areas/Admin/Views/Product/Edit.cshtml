@@ -1,0 +1,201 @@
+﻿@model Phoenix.ViewModels.AdminPanel.Product.Edit
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Contents {
+
+}
+<form asp-controller="Product" asp-action="Edit" enctype="multipart/form-data" method="post" class="row fv-plugins-bootstrap5 fv-plugins-framework">
+
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="app-ecommerce" data-select2-id="24">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3">
+                <div class="d-flex flex-column justify-content-center">
+                    <h4 class="mb-1 mt-3">ویرایش محصول</h4>
+                    <p class="text-muted">سفارش هایی که در سراسر فروشگاه شما ثبت می شود</p>
+                </div>
+              
+                <div class="d-flex align-content-center flex-wrap gap-3">
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-primary waves-effect waves-light" type="submit">انتشار محصول</button>
+                    </div>
+                    <a onclick='Delete(@Model.Id)' class="btn btn-label-primary waves-effect">حذف محصول</a>
+
+                </div>
+            </div>
+            <div class="row" data-select2-id="23">
+                <div class="col-12 col-lg-8" data-select2-id="22">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="card-tile mb-0">اطلاعات محصول</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label class="form-label" for="ecommerce-product-sku">نام فارسی</label>
+                                    <input asp-for="PersianName" class="form-control" placeholder="نام فارسی" type="text">
+                                </div>
+                                <div class="col">
+                                    <label class="form-label" for="ecommerce-product-barcode">نام انگلیسی</label>
+                                    <input asp-for="EnglishName" class="form-control" placeholder="نام انگلیسی" type="text">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label class="form-label" for="ecommerce-product-sku">کد محصول</label>
+                                    <input asp-for="Code" class="form-control" placeholder="کد محصول" type="text">
+                                </div>
+                                <div class="col">
+                                    <label class="form-label" for="ecommerce-product-barcode">بارکد</label>
+                                    <input asp-for="BarCode" class="form-control" placeholder="بارکد" type="text">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0 card-title">سئو</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label" for="ecommerce-product-name">تگ عنوان</label>
+                                <input asp-for="MetaTitle" class="form-control" placeholder="تگ عنوان" type="text">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="ecommerce-product-name">تگ توضیحات</label>
+                                <input asp-for="MetaDescription" class="form-control" placeholder="تگ عنوان" type="text">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="ecommerce-product-name">کلمات کلیدی</label>
+                                <input asp-for="MetaKeywords" class="form-control" placeholder="کلمات کلیدی" type="text">
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label class="form-label" for="ecommerce-product-sku">نام سئو</label>
+                                    <input asp-for="SeoName" class="form-control" placeholder="نام سئو" type="text">
+                                </div>
+                                <div class="col">
+                                    <label class="form-label" for="ecommerce-product-barcode">تعداد بازدید</label>
+                                    <input asp-for="LastVisitCount" class="form-control" placeholder="تعداد بازدید" type="text">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">جزئیات</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3 col ecommerce-select2-dropdown">
+                                <label class="form-label">دسته بندی</label>
+                                <div class="position-relative">
+                                    <select asp-for="CategoryId" asp-items="@(new SelectList(@ViewBag.Category, "Id", "Name"))" class="select2 form-select select2-hidden-accessible">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3 col ecommerce-select2-dropdown">
+                                <label class="form-label">نوع برند</label>
+                                <div class="position-relative">
+                                    <select asp-for="BrandId" asp-items="@(new SelectList(@ViewBag.Brand, "Id", "Name"))" class="select2 form-select select2-hidden-accessible">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3 col ecommerce-select2-dropdown">
+                                <label class="form-label">گارانتی</label>
+                                <div class="position-relative">
+                                    <select asp-for="WarrantyId" asp-items="@(new SelectList(@ViewBag.Warranty, "Id", "Name"))" class="select2 form-select select2-hidden-accessible">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3 col ecommerce-select2-dropdown">
+                                <label class="form-label">تعیین اپشن قیمت</label>
+                                <div class="position-relative">
+                                    <select asp-for="PriceOption" asp-items="@(new SelectList(@ViewBag.PriceOption, "Id", "Name"))" class="select2 form-select select2-hidden-accessible">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">مدل</label>
+                                <input asp-for="Model" class="form-control" placeholder="مدل" type="text">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">ترتیب نمایش</label>
+                                <input asp-for="Sort" class="form-control" placeholder="ترتیب نمایش" type="text">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">وزن</label>
+                                <input asp-for="Weight" class="form-control" placeholder="وزن" type="text">
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                                <h6 class="mb-0">فعال</h6>
+                                <div class="w-25 d-flex justify-content-end">
+                                    <label class="switch switch-primary switch-sm me-4 pe-2">
+                                        <input asp-for="IsExist" type="checkbox" class="switch-input">
+                                        <span class="switch-toggle-slider">
+                                            <span class="switch-on">
+                                                <span class="switch-off"></span>
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-12" data-select2-id="22">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="card-tile mb-0">اطلاعات محصول</h5>
+                        </div>
+                        <div class="card-body">
+                            <div>
+                                <label class="form-label">توضیح</label>
+                                <textarea id="body" name="Description" asp-for="Description" class="form-control" rows='30'></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input asp-for="Id" class="form-control" hidden>
+</form>
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 p-md-5">
+            <button aria-label="نزدیک" class="btn-close btn-pinned" data-bs-dismiss="modal" type="button"></button>
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/adminlayout/ckeditor/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('body', {
+            customConfig: '/adminlayout/ckeditor/Config.js', height: '400px'
+        });
+
+    </script>
+    <script>
+        function Delete(id) {
+            $.ajax({
+                url: "/Admin/Product/Delete/" + id,
+                type: "Get",
+                data: {}
+            }).done(function (result) {
+                $('#myModal').modal('show');
+                $('.modal-body').html(result);
+            });
+        }
+    </script>
+}

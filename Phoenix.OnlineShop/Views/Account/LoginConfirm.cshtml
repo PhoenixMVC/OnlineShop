@@ -1,0 +1,49 @@
+﻿@model Phoenix.ViewModels.WebSite.Account.LoginConfirm
+
+@{
+    // ViewData["Title"] = "ورود کاربر | والمارت";
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
+}
+<div class="card">
+    <div class="card-body">
+        <!-- Logo -->
+        <div class="app-brand justify-content-center mb-4 mt-2">
+            <a class="app-brand-link gap-2" href="index.html">
+                <span class="app-brand-logo demo">
+                    <img src="~/assets/images/icon.png" />
+                </span>
+                <span class="app-brand-text demo text-body fw-bolder">والمارت</span>
+            </a>
+        </div>
+        <!-- /Logo -->
+        <p class="mb-4">رمز عبور حساب کاربری خود را وارد نمایید</p>
+        @if (TempData["Message"] != null)
+        {
+            <div class="@TempData["Style"] mt-4">@Html.Raw(@TempData["Message"])</div>
+        }
+        <div class="righttoleft text-danger" asp-validation-summary="ModelOnly"></div>
+        <form asp-controller="Account" asp-action="LoginConfirm" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="mb-3" method="post">
+            <input hidden asp-for="Token" />
+            <input hidden asp-for="Url" />
+            <div class="mb-5">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" autofocus class="form-control account-input" type="text" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <p class="text-center">
+                <a asp-controller="Account" asp-action="ResendCode">
+                    <span> ورود با رمز یک بار مصرف</span>
+                </a>
+            </p>
+            <p class="text-center">
+                <a asp-controller="Account" asp-action="Forgot">
+                    <span> باز یابی رمز عبور</span>
+                </a>
+            </p>
+            <div class="mb-3">
+                <button class="btn btn-primary d-grid w-100 account-btn" type="submit">ادامه</button>
+            </div>
+        </form>
+
+    </div>
+</div>

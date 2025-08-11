@@ -1,0 +1,14 @@
+﻿@model Phoenix.ViewModels.WebSite.Cart.CountCart
+@* <div class="cart">
+     <a asp-controller="Cart" asp-action="Index">
+    <i class="bi bi-cart">
+        <span class=""> @Model.Count </span>
+        </i>
+    </a>
+</div> *@
+<div class="cart">
+    <a asp-controller="Cart" asp-action="Index" class="cart-link">
+        <i class="bi bi-cart"></i>
+        <span class="cart-count">@Model.Count</span>
+    </a>
+</div>

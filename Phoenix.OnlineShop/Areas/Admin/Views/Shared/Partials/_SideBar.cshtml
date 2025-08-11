@@ -1,0 +1,177 @@
+﻿
+<ul class="menu-inner py-1">
+    <!-- Dashboards -->
+    <li class="menu-item">
+        <a class="menu-link" href="app-email.html">
+            <i class="menu-icon tf-icons ti ti-components"></i>
+            <div data-i18n="Home">خانه</div>
+        </a>
+    </li>
+
+    <!-- OnlineShop Information -->
+    <li class="menu-header small text-uppercase">
+        <span class="menu-header-text" data-i18n="OnlineShop Information">فروشگاه</span>
+    </li>
+    <li class="menu-item">
+        <a class="menu-link menu-toggle" href="javascript:void(0);">
+            <i class="menu-icon tf-icons ti ti-home"></i>
+            <div data-i18n="product">محصولات</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Product" asp-action="Index">
+                    <div>لیست محصولات</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Attribute" asp-action="Index">
+                    <div>اتربیوت های محصولات</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Brand" asp-action="Index">
+                    <div>برندها</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Warranty" asp-action="Index">
+                    <div>گارانتی</div>
+                </a>
+            </li>
+           @*  <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Color" asp-action="Index">
+                    <div>رنگ بندی</div>
+                </a>
+            </li> *@
+        </ul>
+    </li>
+    <li class="menu-item">
+        <a class="menu-link menu-toggle" href="javascript:void(0);">
+            <i class="menu-icon tf-icons ti ti-moneybag"></i>
+            <div data-i18n="price">قیمت</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Price" asp-action="Index">
+                    <div>لیست قیمت محصولات</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Discount" asp-action="Index">
+                    <div>تخفیف</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Option" asp-action="Index">
+                    <div>پارامتر قیمت</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="OptionValue" asp-action="Index">
+                    <div>لیست پارامتر قیمتی</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="DiscountList" asp-action="Index">
+                    <div>لیست پلن های تخفیف</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+   
+    <!-- Basic Information -->
+    <li class="menu-header small text-uppercase">
+        <span class="menu-header-text" data-i18n="Basic Informations">اطلاعات پایه</span>
+    </li>
+    <li class="menu-item">
+        <a class="menu-link menu-toggle" href="javascript:void(0);">
+            <i class="menu-icon tf-icons ti ti-home"></i>
+            <div data-i18n="Home page">تنظیمات صفحه اصلی</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Slider" asp-action="Index">
+                    <div>عکس ابتدای سایت</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="FirstBox" asp-action="Index">
+                    <div>باکس ابتدای صفحه</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="LastBox" asp-action="Index">
+                    <div>باکس انتهای صفحه</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+    <li class="menu-item">
+        <a class="menu-link menu-toggle" href="javascript:void(0);">
+            <i class="menu-icon tf-icons ti ti-info-square"></i>
+            <div data-i18n="Front Pages">اطلاعات پایه</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Category" asp-action="Index" target="_blank">
+                    <div data-i18n="Landing">دسته بندی سایت</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="AboutUs" asp-action="Index" target="_blank">
+                    <div data-i18n="Pricing">درباره ما</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="ContactUs" asp-action="Index" target="_blank">
+                    <div data-i18n="Pricing">تماس با ما</div>
+                </a>
+            </li>
+        </ul>
+    </li>   
+    <li class="menu-item">
+        <a class="menu-link menu-toggle" href="javascript:void(0);">
+            <i class="menu-icon tf-icons ti ti-settings"></i>
+            <div data-i18n="Roles & Permissions">نقش و سطح دسترسی</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Role" asp-action="Index">
+                    <div data-i18n="Roles">نقش‌ها</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="AllRoute" asp-action="Index">
+                    <div data-i18n="Permission">دسترسی‌ها</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+    <li class="menu-item">
+        <a class="menu-link menu-toggle" href="javascript:void(0);">
+            <i class="menu-icon tf-icons ti ti-car"></i>
+            <div data-i18n="shipping">روش های ارسال</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Shipping" asp-action="Index">
+                    <div data-i18n="Roles">روشهای ارسال</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="City" asp-action="Index">
+                    <div data-i18n="Permission">شهر‌ها</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a class="menu-link" asp-area="Admin" asp-controller="Province" asp-action="Index">
+                    <div data-i18n="Permission">استان ‌ها</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+
+
+  
+
+</ul>

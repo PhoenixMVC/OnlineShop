@@ -1,0 +1,122 @@
+﻿@model IEnumerable<Phoenix.ViewModels.AdminPanel.Discount.GetAllDiscountAndPrice>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">لیست تخفیف محصول @ViewBag.ProductName</h5>
+        <div class="d-flex justify-content-between align-items-center row py-3 gap-3 gap-md-0">
+            <div class="col-md-4 product_status"></div>
+            <div class="col-md-4 product_category"></div>
+            <div class="col-md-4 product_stock"></div>
+        </div>
+    </div>
+    <div class="card-datatable table-responsive">
+        <div class="dataTables_wrapper dt-bootstrap5 no-footer">
+            <div class="card-header d-flex border-top rounded-0 flex-wrap py-2">
+                <div class="me-5 ms-n2 pe-5">
+                
+                </div>
+                <div class="d-flex justify-content-start justify-content-md-end align-items-baseline">
+                    <div class="dt-action-buttons d-flex flex-column align-items-start align-items-md-center justify-content-sm-center mb-3
+                                mb-md-0 pt-0 gap-4 gap-sm-0 flex-sm-row">
+                        <div class="dt-buttons d-flex flex-wrap">
+                            <a onclick='Create(@ViewBag.ProductId)' tabindex="0" class="dt-button add-new btn btn-primary ms-2 ms-sm-0 waves-effect waves-light">
+                                <span>
+                                    <i class="ti ti-plus me-0 me-sm-1 ti-xs"></i>
+                                    <span class="d-none d-sm-inline-block">ایجاد تخفیف جدید</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="datatables-products table dataTable no-footer dtr-column" aria-describedby="DataTables_Table_0_info">
+                <thead class="border-top">
+                    <tr>
+                        <th class="control sorting_disabled dtr-hidden" style="width: 17.5625px; display: none;">
+                        </th>
+                        <th class="sorting_disabled dt-checkboxes-cell dt-checkboxes-select-all fw-bold" style="width: 180.9625px;">
+                            پارامتر قیمتی
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 180.625px;">
+                           قیمت فروش در سایت
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 190.512px;">
+                           نام تخفیف
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 190.512px;">
+                           درصد تخفیف
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 190.512px;">
+                            تاریخ شروع تخفیف
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 190.512px;">
+                            تاریخ اتمام تخفیف
+                        </th>
+                        <th class="control sorting_disabled dtr-hidden fw-bold" style="width: 100.512px;">اعمال تخفیف جدید</th>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.OptionValueName</td>
+                            <td class="numberskama">@item.SalesPrice</td>
+                            <td>@item.DiscountName</td>
+                            <td>@item.DiscountPercent</td>
+                            <td>@item.StartDate</td>
+                            <td>@item.EndDate</td>
+                            <td>
+                                <a onclick='EditDiscount(@item.Id)'>
+                                    <i class="ti ti-discount me-0 me-sm-1 ti-xs text-danger"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content p-3 p-md-5">
+            <button aria-label="نزدیک" class="btn-close btn-pinned" data-bs-dismiss="modal" type="button"></button>
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Modal -->
+@section Scripts{
+   
+    <script>
+        function EditDiscount(id) {
+            $.ajax({
+                url: "/Admin/Discount/Edit/" + id,
+                type: "Get",
+                data: {}
+            }).done(function (result) {
+                $('#myModal').modal('show');
+                $('.modal-body').html(result);
+            });
+        }
+    </script>
+    <script>
+        function Create(id) {
+            $.ajax({
+                url: "/Admin/Discount/Create/"+id,
+                type: "Get",
+                data: {}
+            }).done(function (result) {
+                $('#myModal').modal('show');
+                $('.modal-body').html(result);
+            });
+        }
+    </script>
+}

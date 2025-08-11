@@ -1,0 +1,257 @@
+﻿@model Phoenix.ViewModels.WebSite.HomePage.ShowIndex
+@{
+    ViewBag.Title = "فروشگاه کیف و کفش برند | والمارت";
+    ViewBag.Description = "بهترین کیف و کفش های برند را یکجا ببینید ";
+    ViewBag.Keyword = "";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!--HERO-->
+<div class="hero">
+    <div class="hero-detail">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1>فروش ویژه پاییزه</h1>
+                    <h2>تا 50% تخفیف!</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--BANNER-->
+<div class="banner">
+    <div class="banner-cart-holder d-lg-flex justify-content-center">
+        @foreach (var item in Model.FirstProducts)
+        {
+            <div class="banner-cart">
+                <img src="~/images/products/@item.ImageName" />
+                <div class="banner-cart-first-title">
+                    <h4 class="banner-cart-title">
+                        @item.PersianName مدل @item.Code
+                    </h4>
+                </div>
+                <div class="banner-cart-first-off-percent">
+                    <span class="banner-cart-real-price"> 1800,000 تومن </span>
+                    <span class="banner-cart-off-percent"> 24% تخفیف </span>
+                </div>
+                <div class="banner-cart-first-price">
+                    <h4 class="banner-cart-price">@item.Price تومان</h4>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!--SECTION-->
+<div class="section-title">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-center">
+                    <h3>جدیدترین محصولات</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--BRANDS-->
+<div class="brand">
+    <div class="faq-1">
+        <div class="policy-0-0">
+            <div class="tab-content">
+                <div class="tab-pane fade show active"
+                     id="pills-invest"
+                     role="tabpanel"
+                     aria-labelledby="pills-invest-tab"
+                     tabindex="0">
+                    <div class="container">
+                        <div class="row">
+                            @foreach (var item in Model.NewProducts)
+                            {
+                                <div class="col-12 col-lg-6 col-xl-3 d-flex justify-content-center justify-content-lg-start">
+
+                                    <div class="brand-cart">
+                                        <div class="brand-cart-overlay">
+                                            <div class="brand-cart-overlay-icons">
+                                                <a asp-controller="Favorite" asp-action="Detail" asp-route-id="@item.Id">
+                                                    <i class="bi bi-heart"></i>
+                                                </a>
+                                                <a asp-controller="Cart" asp-action="Index" asp-route-id="@item.Id">
+                                                    <i class="bi bi-cart3"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <img src="~/images/products/@item.ImageName" />
+                                        <div class="brand-cart-detail">
+                                            <div class="brand-cart-first-title">
+                                                <h4 class="brand-cart-title">
+                                                    @item.PersianName مدل @item.Code
+                                                </h4>
+                                            </div>
+                                            <div class="brand-cart-ranking-star">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star"></i>
+                                            </div>
+                                            <div class="brand-cart-first-off-percent">
+                                                <span class="brand-cart-price">@item.DiscountPrice تومان</span>
+                                                <span class="brand-cart-real-price">
+                                                    @item.Price تومان
+                                                </span>
+                                                <span class="brand-cart-off-percent"> @item.DiscountType% </span>
+                                            </div>
+                                            <button class="btn btn-dark">
+                                                <a asp-controller="Product" asp-action="Index" asp-route-id="@item.Id">
+                                                    <i class="bi bi-arrow-left-short text-white"></i>
+                                                </a>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            }
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-center">
+                                    <h5>
+                                        <a asp-controller="Product" asp-action="Index"> مشاهده بیشتر </a>
+                                    </h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--GAP-->
+<div class="gap"></div>
+<!--ADVERTISE-->
+<div class="advertise">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-xl-6">
+                <div class="advertise-image">
+                    <img src="~/assets/images/advertise/shoes-shoe-png-transparent-shoe-images-pluspng-17 1.png" />
+                </div>
+            </div>
+            <div class="col-12 col-xl-6">
+                <div class="advertise-text">
+                    <div class="">
+                        <h1>انواع کفش های راحتی مردانه</h1>
+                        <p>بهترین برندهای کفش در حراج پاییزه</p>
+                        <a href="#"> خرید کن! </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--SERVICES-->
+<div class="services">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-6 col-xl-4">
+                <div class="services-card">
+                    <div class="services-card-detail">
+                        <div class="services-card-detail-image">
+                            <img src="~/assets/images/services/shipping.png" />
+                        </div>
+                        <h4>ارسال رایگان</h4>
+                        <p>
+                            ارسال رایگان برای<br />
+                            خریدهای بالای<br />
+                            500 هزارتومن
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <div class="services-card">
+                    <div class="services-card-detail">
+                        <div class="services-card-detail-image">
+                            <img src="~/assets/images/services/refund.png" />
+                        </div>
+
+                        <h4>ضمانت بازگشت وجه</h4>
+                        <p>
+                            ضمانت بازگشت وجه<br />
+                            در صورت مرجوعی<br />
+                            کالا
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <div class="services-card">
+                    <div class="services-card-detail">
+                        <div class="services-card-detail-image">
+                            <img src="~/assets/images/services/support.png" />
+                        </div>
+
+                        <h4>پشتیبانی آنلاین</h4>
+                        <p>
+                            پشتیبانی همه روزه<br />
+                            7 روز هفته<br />
+                            24 ساعت روز
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--SECTION-->
+<div class="section-title">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-center">
+                    <h3>محبوب ترین محصولات</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Featured-->
+<div class="featured">
+    <div class="container">
+        <div class="row">
+            @foreach (var item in Model.LastProducts)
+            {
+                <div class="col-12 col-lg-6 col-xl-4">
+                    <a asp-controller="Product" asp-action="Index" asp-route-id="@item.Id" class="featured-card-link">
+                        <div class="featured-card">
+                            <div class="featured-card-image">
+                                <img src="~/images/products/@item.ImageName" />
+                            </div>
+                            <div class="featured-card-detial">
+                                <div class="">
+                                    <h6>@item.PersianName <br /> مدل @item.Code</h6>
+                                    <div class="brand-cart-ranking-star">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star"></i>
+                                    </div>
+                                    <div class="brand-cart-first-off-percent">
+                                        <span class="brand-cart-off-percent">@item.DiscountPrice تومان</span>
+                                        <span class="brand-cart-real-price">
+                                            @item.Price تومان
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

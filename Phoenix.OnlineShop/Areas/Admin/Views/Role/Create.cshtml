@@ -1,0 +1,29 @@
+﻿@model Phoenix.ViewModels.AdminPanel.Role.Create
+
+@{
+    Layout = null;
+}
+
+<div class="text-center mb-4">
+    <h3 class="mb-2">افزودن نقش</h3>
+    <p class="text-muted">نقش جدیدی را به پلتفرم اضافه می کنیم</p>
+</div>
+<form asp-controller="Role" asp-action="Create" enctype="multipart/form-data" method="post" class="row fv-plugins-bootstrap5 fv-plugins-framework">
+    <div class="col-12 mb-3 fv-plugins-icon-container">
+        <label class="form-label">نام نقش</label>
+        <input asp-for="@Model.Name" autofocus="" class="form-control" type="text">
+        <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
+    </div>
+    <div class="col-12 mb-3 fv-plugins-icon-container">
+        <label class="form-label">توضیحات</label>
+        <input asp-for="@Model.Description" autofocus="" class="form-control" type="text">
+        <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
+    </div>
+    <div class="col-12 text-center demo-vertical-spacing">
+        <button class="btn btn-primary me-sm-3 me-1 waves-effect waves-light" type="submit">افزودن</button>
+        <button aria-label="بستن" class="btn btn-label-secondary waves-effect" data-bs-dismiss="modal" type="reset">
+            بستن
+        </button>
+    </div>
+    <input type="hidden">
+</form>

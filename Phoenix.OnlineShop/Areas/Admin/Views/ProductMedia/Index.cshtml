@@ -1,0 +1,137 @@
+﻿@model IEnumerable<Phoenix.ViewModels.AdminPanel.ProductMedia.GetAllMedia>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<!-- Content wrapper -->
+<div class="content-wrapper">
+    <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <h4 class="mb-4"> عکس ها و ویدئوها</h4>
+        <p class="mb-4"></p>
+        <!-- Permission Table -->
+        <div class="card">
+            <div class="card-datatable table-responsive">
+                <div class="row mt-2 mb-2 mx-1">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="dt-action-buttons text-xl-end text-lg-start
+text-md-end text-start d-flex align-items-center
+justify-content-md-end justify-content-center flex-wrap me-1">
+                            <div class="dt-buttons">
+                                <a onclick='Create(@ViewBag.ProductId)'
+                                   class="dt-button add-new btn btn-primary mb-3 mb-md-0 waves-effect waves-light" tabindex="0">
+                                    <span>افزودن مدیا</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mb-4">
+                    <div class="card-body">
+                        @if (Model.Count() > 0)
+                        {
+                            <div class="row gy-4 mb-4">
+                                @foreach (var item in Model)
+                                {
+                                    <div class="col-sm-6 col-lg-4">
+                                        <div class="card p-2 h-100 shadow-none border">
+                                            <div class="rounded-2 text-center mb-3">
+                                  
+                                                    <img class="img-fluid" src="~/images/products/@item.MediaName">
+                                              
+                                            </div>
+                                            <div class="card-body p-3 pt-2">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                </div>
+
+                                                <p class="mt-2">@item.Description</p>
+                                                <p class="d-flex align-items-center text-success">
+                                                    <i class="ti ti-checks me-2 mt-n1"></i>
+                                                    @item.ImageOrVideo
+                                                </p>
+                                                <p class="d-flex align-items-center text-info">
+                                                    <i class="ti ti-checks me-2 mt-n1"></i>
+                                                    @item.IsDefault
+                                                </p>
+                                                <div class="progress mb-4" style="height: 8px">
+                                                    <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="25" class="progress-bar w-100" role="progressbar"></div>
+                                                </div>
+                                                <div class="d-flex flex-column flex-md-row gap-2 text-nowrap">
+                                                    <a onclick='Edit(@item.Id)' class="app-academy-md-50 btn btn-label-secondary me-md-2 d-flex align-items-center waves-effect">
+                                                        <i class="ti ti-rotate-clockwise-2 align-middle scaleX-n1-rtl me-2 mt-n1 ti-sm"></i>
+                                                        <span>ویرایش</span>
+                                                    </a>
+                                                    <a onclick='Delete(@item.Id)'  class="app-academy-md-50 btn btn-label-primary d-flex align-items-center waves-effect">
+                                                        <span class="me-2">حذف</span>
+                                                        <i class="ti ti-chevron-right scaleX-n1-rtl ti-sm"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content p-3 p-md-5">
+                    <button aria-label="نزدیک" class="btn-close btn-pinned" data-bs-dismiss="modal" type="button"></button>
+                    <div class="modal-body">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /Modal -->
+
+
+    <div class="content-backdrop fade"></div>
+</div>
+<!-- Content wrapper -->
+@section Scripts {
+    <script>
+        function Create(id) {
+            $.ajax({
+                url: "/Admin/ProductMedia/Create/" + id,
+                type: "Get",
+                data: {}
+            }).done(function (result) {
+                $('#myModal').modal('show');
+                $('.modal-body').html(result);
+            });
+        }
+    </script>
+    <script>
+        function Edit(id) {
+            $.ajax({
+                url: "/Admin/ProductMedia/Edit/" + id,
+                type: "Get",
+                data: {}
+            }).done(function (result) {
+                $('#myModal').modal('show');
+                $('.modal-body').html(result);
+            });
+        }
+    </script>
+    <script>
+        function Delete(id) {
+            $.ajax({
+                url: "/Admin/ProductMedia/Delete/" + id,
+                type: "Get",
+                data: {}
+            }).done(function (result) {
+                $('#myModal').modal('show');
+                $('.modal-body').html(result);
+            });
+        }
+    </script>
+
+}

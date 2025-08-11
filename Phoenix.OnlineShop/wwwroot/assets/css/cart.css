@@ -1,0 +1,156 @@
+table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin-top: -10px;
+    /* correct offset on first border spacing if desired */
+}
+
+.invite-title-table {
+    display: flex;
+    align-items: center;
+}
+
+.invite-content-table {
+    padding: 20px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.invite-content-table-0 table>tbody>tr>th {
+    color: var(--text-color);
+    font-weight: 300;
+}
+
+/****************************************************/
+.product-detail-shop-quantity {
+    display: flex;
+}
+
+.counter {
+    width: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-light-color);
+    height: 30px;
+}
+
+#increment-btn,
+#decrement-btn {
+    height: 20px;
+    width: 20px;
+
+    border-radius: 0;
+    font-size: 13px;
+    background-color: var(--bg-light-color);
+    border: 0;
+    color: var(--text-light-color);
+    margin: 0;
+}
+
+#counter-value {
+    height: 20px;
+    width: 20px;
+
+    background-color: var(--bg-light-color);
+
+    font-size: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/**************************************************/
+/**************************************************/
+.cart-image {
+    width: 137px;
+    object-fit: contain;
+}
+
+.cart-title {
+    font-size: 14px;
+    margin-right: 7px;
+}
+
+/************************************************/
+/************************************************/
+.voucher-group {
+    display: flex;
+    border: 1px solid var(--bg-light-color);
+    width: 302px;
+    justify-content: space-between;
+}
+
+.voucher-group button {
+    background-color: var(--first-color);
+    color: white;
+    font-size: 13px;
+    border-radius: 0;
+
+}
+
+.voucher-group input {
+    border: 0;
+    font-size: 13px;
+}
+
+.voucher-group input:focus {
+    border: 0;
+    outline: none;
+}
+
+/************************************************/
+/************************************************/
+.payment {
+    width: 300px;
+}
+
+.btn-payment {
+    background-color: var(--first-color);
+    color: white;
+    font-size: 14px;
+    border-radius: 0;
+    width: 100%;
+    padding: 10px 10px;
+}
+
+.cart-payment {
+    font-size: 14px;
+}
+
+.cart-payment-total {
+    padding-top: 15px;
+    border-top: 2px solid var(--bg-light-color);
+}
+
+
+.price-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: gray;
+    font-size: 14px;
+}
+
+.price-discounted {
+    color: gray;
+    font-weight: bold;
+   /* font-size: 16px;*/
+}
+
+
+
+
+/************************************************/
+/************************************************/
+@media screen and (max-width: 992px) {
+
+    th,
+    td {
+        font-size: 13px;
+    }
+}

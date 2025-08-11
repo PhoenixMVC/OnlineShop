@@ -1,0 +1,39 @@
+﻿@model Phoenix.ViewModels.WebSite.Account.Login
+
+@{
+    // ViewData["Title"] = "ورود کاربر | والمارت";
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
+}
+
+<div class="card">
+    <div class="card-body">
+        <!-- Logo -->
+        <div class="app-brand justify-content-center mb-4 mt-2">
+            <a class="app-brand-link gap-2" href="index.html">
+                <span class="app-brand-logo demo">
+                    <img src="~/assets/images/icon.png" />
+                </span>
+                <span class="app-brand-text demo text-body fw-bolder">والمارت</span>
+            </a>
+        </div>
+        <!-- /Logo -->
+        <p class="mb-4">لطفا به حساب کاربری خود وارد شوید تا از امکانات سایت استفاده کنید.</p>
+        @if (TempData["Message"] != null)
+        {
+            <div class="@TempData["Style"] mt-4">@Html.Raw(@TempData["Message"])</div>
+        }
+        <div class="righttoleft text-danger" asp-validation-summary="ModelOnly"></div>
+        <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]"  class="mb-3" method="post">
+            <div class="mb-5">
+                <label class="form-label">شماره همراه</label>
+                <input asp-for="Mobile" autofocus class="form-control account-input"  placeholder="شماره همراه خود را وارد کنید" type="text" />
+                <span asp-validation-for="Mobile" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <button  class="btn btn-primary d-grid w-100 account-btn" type="submit">ورود به سیستم</button>
+            </div>
+        </form>
+
+    </div>
+</div>

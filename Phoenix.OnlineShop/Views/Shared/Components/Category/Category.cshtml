@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Phoenix.ViewModels.WebSite.HomePage.CategoryList>
+
+<div class="col-8">
+    <div class="navbar">
+        <a asp-controller="Home" asp-action="Index" class="active">خانه</a>
+        @foreach(var item1 in Model.Where(m=>m.ItemLevel==1))
+        {
+            <div class="dropdown">
+                <button class="dropbtn">@item1.Name</button>
+                <div class="dropdown-content">
+                    <div class="d-flex justify-content-end flex-wrap">
+                        @foreach (var item2 in Model.Where(m => m.ItemLevel == 2 && m.ParentCategoryId == item1.Id))
+                        {
+                            <div class="">
+                                <h6>
+                                    @item2.Name
+                                </h6>
+                                @foreach (var item3 in Model.Where(m => m.ItemLevel == 3 && m.ParentCategoryId==item2.Id))
+                                {
+                                    <a asp-action="Index" asp-controller="Product" asp-route-id="@item3.Id">@item3.Name</a>
+                                }
+                            </div>
+                        }                        
+                    </div>
+                </div>
+            </div>
+        }
+        <a asp-controller="AboutUs" asp-action="Index">درباره ما</a>
+        <a asp-controller="ContactUs" asp-action="Index">تماس با ما</a>
+    </div>
+</div>
+

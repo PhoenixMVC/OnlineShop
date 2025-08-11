@@ -1,0 +1,149 @@
+﻿@model IEnumerable<Phoenix.ViewModels.WebSite.Address.MyAddress>
+@{
+    ViewBag.Title = "فروشگاه کیف و کفش برند | والمارت";
+    ViewBag.Description = "بهترین کیف و کفش های برند را یکجا ببینید ";
+    ViewBag.Keyword = "";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section content {
+<link href="~/assets/css/cart.css" rel="stylesheet">
+
+}
+<body>
+    <div class="main">
+        <div id="sidebarmenu"></div>
+        <div id="header"></div>
+        <div id="navbar"></div>
+        <div id="logo"></div>
+        <div class="breadcrumb">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <ul>
+                            <li>
+                                <a href="index.html">خانه</a>
+                            </li>
+                            <li>
+                                <i class="bi bi-slash"></i>
+                            </li>
+                            <li>
+                                <a href="index.html">سبد خرید</a>
+                            </li>
+                            <li>
+                                <i class="bi bi-slash"></i>
+                            </li>
+                            <li>انتخاب آدرس</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="event-table">
+
+                <div class="col-lg-2">
+                    <button onclick='AddAddress()' class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#changeaddress">
+                        <i class="bi bi-plus-square-dotted"></i>
+                        <span class="">ثبت آدرس جدید</span>
+                    </button>
+                </div>
+                <div class="invite-content-table">
+                    <div class="invite-content-table-0 table-responsive">
+                        <table class="table">
+                            <tr>
+                                <th></th>
+                                <th>گیرنده</th>
+                                <th>آدرس</th>
+                                <th>شماره تماس</th>
+                            </tr>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input"
+                                                   type="radio"
+                                                   name="selectedAddress"
+                                                   value="@item.Id"
+                                                   id="flexRadioDefault@item.Id" />
+                                        </div>
+                                    </td>
+                                    <td>@item.Name</td>
+                                    <td class="cart-title align-middle">
+                                        @item.ProvinceName - شهرستان @item.CityName - @item.CountiuedAddress - کدپستی:@item.ZipCode
+                                    </td>
+                                    <td class="align-middle">@item.Mobile</td>
+
+                                </tr>
+                            }
+                         
+                           
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-12 d-flex justify-content-end justify-content-center justify-content-xl-end">
+                    <div class="payment">
+                        <div class="cart-payment">
+                            <button onclick="verifySelectedAddress()" class="btn-payment">پرداخت نهایی</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="footer"></div>
+    </div>
+    <div class="col-12">
+        <div class="modal fade" id="changeaddress" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+                <div class="modal-content">
+                    <div id="modalBody" class="modal-body ">
+                    </div>
+                    <div class="modal-footer">
+                        <a asp-controller="Address" asp-action="ChooseAddress" class="btn btn-secondary">انصراف و بازگشت</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+@section scripts {
+
+    <script>
+        function AddAddress() {
+               $.ajax({
+                url: "/Address/AddAddress/",
+                type: "Get",
+                data: {}
+            }).done(function (result) {
+                $('#changeaddress').modal('show');
+                $('#modalBody').html(result);
+            });
+        }
+    </script>
+    <script>
+        function verifySelectedAddress() {
+            // یافتن آدرس انتخاب‌شده
+            const selectedRadio = document.querySelector('input[name="selectedAddress"]:checked');
+
+            if (!selectedRadio) {
+                alert("لطفاً ابتدا یک آدرس انتخاب کنید.");
+                return;
+            }
+
+            const selectedAddressId = selectedRadio.value;
+
+            // ارسال به اکشن مورد نظر با متد POST یا GET
+            // فرض کنیم مسیر /Address/VerifyAddress باشد
+            window.location.href = `/Address/VerifyAddress?id=${selectedAddressId}`;
+        }
+    </script>
+
+}

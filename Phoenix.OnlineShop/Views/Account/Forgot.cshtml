@@ -1,0 +1,38 @@
+﻿@* @model Phoenix.CakeYar.ViewModels.Account.Forgot
+@{
+    ViewBag.Title = "بازیابی رمز ورود";
+    ViewBag.Description = "بازیابی رمز ورود";
+    ViewBag.Keyword = "";
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
+}
+
+
+
+<div class="col-lg-6">
+    <div class="p-5">
+        <div class="col-12">
+            <div class="login-title-holder">
+                <h5>فراموشی رمز عبور</h5>
+            </div>
+        </div>
+        <div class="col-12">
+            <form asp-action="Forgot" method="post">
+                <div dir="rtl">
+                    <label class="form-label">لطفا شماره همراه خود را که با آن ثبت نام نموده اید را وارد نمایید، تا پیامک بازیابی رمز عبور برایتان ارسال شود.</label>
+                    <input asp-for="Mobile" type="number" class="form-control mt-3 mb-5" required>
+                    <span asp-validation-for="Mobile" class="text-danger"></span>
+                    <div class="d-grid gap-2 mt-5">
+                        <button type="submit">
+                            بازیابی رمز عبور
+                        </button>
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+
+
+
+    </div>
+</div> *@

@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Phoenix.ViewModels.AdminPanel.Role.GetRole>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<!-- Content wrapper -->
+<div class="content-wrapper">
+    <!-- Content -->
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <h4 class="mb-4">لیست نقش های وب سایت</h4>
+        <p class="mb-4"></p>
+        <!-- Permission Table -->
+        <div class="card">
+            <div class="card-datatable table-responsive">
+                <div class="row mt-2 mb-2 mx-1">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="dt-action-buttons text-xl-end text-lg-start
+text-md-end text-start d-flex align-items-center
+justify-content-md-end justify-content-center flex-wrap me-1">
+                           <div class="dt-buttons">
+                                <a onclick='CreateRole()' 
+                                    class="dt-button add-new btn btn-primary mb-3 mb-md-0 waves-effect waves-light" tabindex="0" >
+                                    <span>افزودن نقش</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="DataTables_Table_0_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer">
+                    <table class="datatables-permissions table border-top dataTable no-footer dtr-column"
+                           style="width: 1230px;">
+                        <thead>
+                            <tr>
+                                <th class="control sorting_disabled dtr-hidden" style="width:101px; display:none;"></th>
+                                <th class="sorting_disabled" style="width: 90px;">ردیف</th>
+                                <th class="sorting_disabled" style="width: 250px;">نام نقش</th>
+                                <th class="sorting_disabled" style="width:  120px;">توضیحات نقش</th>
+                                <th class="sorting_disabled" style="width: 450px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.RowNumber</td>
+                                    <td>@item.Name</td>
+                                    <td>@item.Description</td>
+                          
+                                    <td>
+                                        <a asp-controller="Role" asp-action="EditRoute" asp-route-roleId="@item.Id" class="dt-button add-new btn btn-primary mb-3
+                                                        mb-md-0 waves-effect waves-light">
+                                            دسترسی ها
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <div class="row mx-2">
+                        <div class="col-sm-12 col-md-6">
+                            <div class="dataTables_info"
+                                 id="DataTables_Table_0_info"
+                                 role="status" aria-live="polite">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6">
+                            <div class="dataTables_paginate paging_simple_numbers"
+                                 id="DataTables_Table_0_paginate">
+                                <ul class="pagination">
+                                    <li class="paginate_button page-item previous disabled" id="DataTables_Table_0_previous"><a aria-controls="DataTables_Table_0" aria-disabled="true" role="link" data-dt-idx="previous" tabindex="0" class="page-link">قبلی</a></li>
+                                    <li class="paginate_button page-item next disabled" id="DataTables_Table_0_next"><a aria-controls="DataTables_Table_0" aria-disabled="true" role="link" data-dt-idx="next" tabindex="0" class="page-link">بعدی</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--/ Permission Table -->
+        <!-- Modal -->
+        <!-- Add Permission Modal -->
+        <div class="modal fade" id="createAdminDescriptionModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content p-3 p-md-5">
+                    <button aria-label="نزدیک" class="btn-close btn-pinned" data-bs-dismiss="modal" type="button"></button>
+                    <div class="modal-body">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--/ Add Permission Modal -->
+        <!-- /Modal -->
+    </div>
+    <!-- / Content -->
+
+    <div class="content-backdrop fade"></div>
+</div>
+<!-- Content wrapper -->
+
+
+@section Scripts{
+    <script>
+        function CreateRole() {
+            $.ajax({
+                url: "/Admin/Role/Create/",
+                type: "Get",
+                data: {}
+            }).done(function (result) {
+                $('#createAdminDescriptionModal').modal('show');
+                $('.modal-body').html(result);
+            });
+        }
+    </script>
+
+
+}

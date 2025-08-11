@@ -1,0 +1,101 @@
+﻿@model Phoenix.ViewModels.WebSite.Cart.ShowCart
+@{
+    ViewBag.Title = "فروشگاه کیف و کفش برند | والمارت";
+    ViewBag.Description = "بهترین کیف و کفش های برند را یکجا ببینید ";
+    ViewBag.Keyword = "";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section content {
+<link href="~/assets/css/cart.css" rel="stylesheet">
+
+}
+<div class="main">
+    <div id="sidebarmenu"></div>
+    <div id="header"></div>
+    <div id="navbar"></div>
+    <div id="logo"></div>
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <ul>
+                        <li>
+                            <a href="index.html">خانه</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-slash"></i>
+                        </li>
+                        <li>
+                            <a href="index.html">لیست محصولات</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-slash"></i>
+                        </li>
+                        <li>سبد خرید</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="cart-container" class="container">
+        @await Html.PartialAsync("_CartPartial", Model)
+    </div>
+    <div id="footer"></div>
+</div>
+
+@section scripts {
+    <script>
+        function AddCount(cartItemId) {
+            $.ajax({
+                url: '/Cart/AddCount',
+                type: 'POST',
+                data: { cartItemId: cartItemId },
+                success: function (result) {
+                    $('#cart-container').html(result);
+                },
+                error: function (xhr) {
+                    if (xhr.status === 400 && xhr.responseJSON?.message) {
+                        alert(xhr.responseJSON.message);
+                    } else {
+                        alert('خطا در افزایش تعداد کالا.');
+                    }
+                }
+            });
+        }
+    </script>
+    <script>
+        function MinusCount(cartItemId) {
+            $.ajax({
+                url: '/Cart/MinusCount',
+                type: 'POST',
+                data: { cartItemId: cartItemId },
+                success: function (result) {
+                    $('#cart-container').html(result);
+                },
+                error: function (xhr) {
+                    if (xhr.status === 400 && xhr.responseJSON?.message) {
+                        alert(xhr.responseJSON.message);
+                    } else {
+                        alert('خطا در کاهش تعداد کالا.');
+                    }
+                }
+            });
+        }
+    </script>
+    <script>
+        function RemoveItem(cartItemId) {
+            $.ajax({
+                url: '/Cart/Remove?CartItemId=' + cartItemId,
+                method: 'GET',
+                success: function (result) {
+                    $('#cart-container').html(result); // فرض می‌گیریم container مربوطه این ID رو داره
+                },
+                error: function () {
+                    alert('خطا در حذف آیتم');
+                }
+            });
+        }
+    </script>
+
+}

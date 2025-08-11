@@ -1,0 +1,17 @@
+.account-btn {
+    background-color: #00AEEF;
+    border-color: #00AEEF;
+    color: white;
+}
+
+    .account-btn:hover {
+        background-color: #568b9c;
+        border-color: #568b9c;
+    }
+
+    .account-input:focus {
+        border-color: #00AEEF !important;
+        box-shadow: 0 0 0 0.1rem rgba(0, 174, 239, 0.25) !important;
+    }
+
+

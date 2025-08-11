@@ -1,0 +1,55 @@
+﻿@model Phoenix.ViewModels.AdminPanel.OptionValue.Edit
+  
+@{
+    Layout = null;
+}
+<link href="~/adminlayout/assets/vendor/libs/select2/select2.css" rel="stylesheet">
+
+<div class="text-center mb-4">
+    <h3 class="address-title mb-2">ویرایش پارامتر قیمت جدید</h3>
+    <p class="text-muted address-subtitle">پارامتر قیمت اصلی وبسایت</p>
+</div>
+<form asp-controller="OptionValue" asp-action="Edit" enctype="multipart/form-data" method="post" class="row g-3 fv-plugins-bootstrap5 fv-plugins-framework">
+
+    <div class="col-12 col-md-6 fv-plugins-icon-container">
+        <label class="form-label">نام</label>
+        <input asp-for="Value" class="form-control" placeholder="نام" type="text">
+        <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
+    </div>
+
+    <div class="col-12 col-md-6">
+        <label class="form-label">والد</label>
+        <div class="position-relative">
+            <select asp-for="OptionId" asp-items="@(new SelectList(@ViewBag.Option, "Id", "Name"))" class="select2 form-select select2-hidden-accessible">
+            </select>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 fv-plugins-icon-container">
+        <label class="form-label">توضیحات</label>
+        <input asp-for="Description" class="form-control" placeholder="توضیحات" type="text">
+        <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
+    </div>
+    <input asp-for="Id" class="form-control" hidden>
+  
+    <div class="col-12  text-center mt-5">
+        <button class="btn btn-primary me-sm-3 me-1 waves-effect waves-light" type="submit">ارسال اطلاعات</button>
+        <button class="btn btn-label-secondary waves-effect" data-bs-dismiss="modal" type="reset"> بازگشت</button>
+    </div>
+</form>
+
+
+
+<script src="~/adminlayout/assets/vendor/libs/select2/select2.js"></script>
+<script src="~/adminlayout/assets/vendor/libs/select2/i18n/fa.js"></script>
+<script src="~/adminlayout/assets/js/forms-selects.js"></script>
+
+<script type="text/javascript">
+    $(".select").select2({
+        maximumInputLength: 20,
+        dir: "rtl",
+    });
+</script>
+
+<script src="~/adminlayout/assets/vendor/libs/cleavejs/cleave.js"></script>
+<script src="~/adminlayout/assets/js/forms-extras.js"></script>

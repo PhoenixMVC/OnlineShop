@@ -1,0 +1,134 @@
+﻿@model Phoenix.ViewModels.WebSite.Account.Verify
+
+@{
+    // ViewData["Title"] = "ورود کاربر | والمارت";
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
+}
+@section content {
+    <style>
+        .countdown {
+            height: 24px; /* یا اندازه دلخواه ثابت */
+            line-height: 24px;
+            transition: opacity 0.3s ease;
+            opacity: 1;
+            visibility: visible;
+        }
+
+            .countdown.hidden {
+                opacity: 0;
+                visibility: hidden;
+            }
+    </style>
+
+}
+<div class="card">
+    <div class="card-body">
+        <!-- Logo -->
+        <div class="app-brand justify-content-center mb-4 mt-2">
+            <a class="app-brand-link gap-2" href="index.html">
+                <span class="app-brand-logo demo">
+                    <img src="~/assets/images/icon.png" />
+                </span>
+                <span class="app-brand-text demo text-body fw-bolder">والمارت</span>
+            </a>
+        </div>
+        <!-- /Logo -->
+        <p class="mb-4">لطفا کد تایید ارسال شده به شماره همراه خود را وارد نمایید</p>
+        @if (TempData["Message"] != null)
+        {
+            <div class="@TempData["Style"] mt-4">@Html.Raw(@TempData["Message"])</div>
+        }
+        <div class="righttoleft text-danger" asp-validation-summary="ModelOnly"></div>
+        <form asp-controller="Account" asp-action="Verify" class="mb-3" method="post">
+            <input autoComplete="off" id="token" hidden asp-for="Token" />
+            <input autoComplete="off" hidden asp-for="Url" />
+            <div class="mb-5">
+                <label class="form-label">کد تایید</label>
+                <input asp-for="Code" autofocus class="form-control account-input" placeholder="کد تایید را وارد نمایید" type="text" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+            <h6 id="timecountdown" class="countdown">ارسال مجدد کد تا 03:00</h6>
+            <div id="link">
+                <a class="disabled"
+                   style="color: gray; pointer-events: none; text-decoration: none;" id="resendLink" asp-controller="Account" asp-action="ResendCode" asp-route-Token="@Model.Token" asp-route-Url="@Model.Url">
+                    ارسال مجدد کد
+                </a>
+            </div>
+            <div class="mb-3">
+                <button class="btn btn-primary d-grid w-100 account-btn" type="submit">ادامه</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+
+    <script>
+        var timer;
+        var countdownDuration = 3 * 60 * 1000; // 3 دقیقه
+
+        function formatTime(ms) {
+            var minutes = Math.floor(ms / 60000);
+            var seconds = Math.floor((ms % 60000) / 1000);
+            return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateCountdown(endTime) {
+            var now = new Date().getTime();
+            var distance = endTime - now;
+
+            if (distance <= 0) {
+                clearInterval(timer);
+                $("#timecountdown").addClass("hidden");
+                $("#resendLink").css({
+                    "pointer-events": "auto",
+                    "color": "blue",
+                    "text-decoration": "underline",
+                    "cursor": "pointer"
+                }).removeClass("disabled");
+                return;
+            }
+
+          $("#timecountdown").removeClass("hidden").text("ارسال مجدد کد تا " + formatTime(distance));
+            $("#resendLink").css({
+                "pointer-events": "none",
+                "color": "gray",
+                "text-decoration": "none",
+                "cursor": "default"
+            }).addClass("disabled");
+        }
+
+        function startTimer() {
+            var endTime = new Date().getTime() + countdownDuration;
+            $.cookie('CounterTime', endTime, { path: '/' });
+            updateCountdown(endTime);
+            clearInterval(timer);
+            timer = setInterval(() => updateCountdown(endTime), 1000);
+        }
+
+        $(document).ready(function () {
+            var endTime = parseInt($.cookie('CounterTime'));
+            if (endTime && endTime > new Date().getTime()) {
+                updateCountdown(endTime);
+                timer = setInterval(() => updateCountdown(endTime), 1000);
+            } else {
+                startTimer();
+            }
+
+            $("#resendLink").click(function (e) {
+                if ($(this).hasClass("disabled")) {
+                    e.preventDefault();
+                } else {
+                    startTimer();
+                }
+            });
+        });
+    </script>
+}
+
+
+
+
+
